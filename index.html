@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTracker - Dashboard Anggaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .smooth-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .wheel-picker::-webkit-scrollbar {
+            display: none;
+        }
+        .wheel-picker {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scroll-snap-type: y mandatory;
+        }
+        .wheel-item {
+            scroll-snap-align: center;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased flex justify-center min-h-screen">
+
+    <div class="w-full max-w-md bg-slate-50 shadow-2xl flex flex-col min-h-screen relative overflow-hidden">
+        
+        <!-- HEADER ALA DASHBOARD REFERENSI -->
+        <header class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white p-6 pb-14 rounded-b-[36px] shadow-lg relative z-20">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight">Dashboard MTracker</h1>
+                    <p class="text-xs text-blue-100 opacity-80 mt-0.5">Kelola Anggaran & Pengeluaran</p>
+                </div>
+                <!-- Navigasi Tab Header -->
+                <div class="flex bg-white/10 p-1 rounded-2xl backdrop-blur-md border border-white/20">
+                    <button onclick="switchTab('home')" id="tabHomeBtn" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition">Utama</button>
+                    <button onclick="switchTab('reports')" id="tabReportsBtn" class="px-3 py-1.5 text-xs font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition">Laporan</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- KONTEN UTAMA DENGAN JARAK AMAN -->
+        <main class="flex-1 px-5 -mt-6 pb-32 overflow-y-auto space-y-4 z-10">
+            
+            <!-- VIEW 1: HALAMAN UTAMA -->
+            <div id="homeView" class="space-y-4 pt-2">
+                
+                <!-- Kartu Ringkasan Utama (Floating Card) -->
+                <section class="bg-white/95 backdrop-blur-md border border-white p-5 rounded-3xl shadow-xl shadow-blue-900/5 grid grid-cols-3 gap-2 text-center">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Anggaran</p>
+                        <p id="totalAllocated" class="text-xs sm:text-sm font-extrabold text-blue-600 mt-1">Rp 0</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Terpakai</p>
+                        <p id="totalSpent" class="text-xs sm:text-sm font-extrabold text-orange-500 mt-1">Rp 0</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Sisa Uang</p>
+                        <p id="totalRemaining" class="text-xs sm:text-sm font-extrabold text-emerald-600 mt-1">Rp 0</p>
+                    </div>
+                </section>
+
+                <!-- Grid Kartu Cash vs Cashless -->
+                <section class="grid grid-cols-2 gap-3">
+                    <div class="bg-white p-4 rounded-3xl shadow-md shadow-slate-200 border border-slate-100 smooth-transition hover:shadow-lg">
+                        <p class="text-xs font-bold text-blue-600 flex items-center gap-1">💰 Cash</p>
+                        <p id="cashRemaining" class="text-base font-extrabold text-slate-800 mt-1.5">Rp 0</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Alokasi: <span id="cashAllocated" class="font-medium">Rp 0</span></p>
+                    </div>
+                    <div class="bg-white p-4 rounded-3xl shadow-md shadow-slate-200 border border-slate-100 smooth-transition hover:shadow-lg">
+                        <p class="text-xs font-bold text-indigo-600 flex items-center gap-1">💳 Cashless</p>
+                        <p id="cashlessRemaining" class="text-base font-extrabold text-slate-800 mt-1.5">Rp 0</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Alokasi: <span id="cashlessAllocated" class="font-medium">Rp 0</span></p>
+                    </div>
+                </section>
+
+                <!-- Sub Header & Tombol Bulan Baru -->
+                <div class="pt-2 flex justify-between items-center px-1">
+                    <span class="font-bold text-slate-700 text-sm">Sisa Saldo Per Kategori</span>
+                    <button onclick="openArchiveModal()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold px-3.5 py-2 rounded-2xl flex items-center gap-1.5 border border-rose-200/60 shadow-sm smooth-transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                        Bulan Baru
+                    </button>
+                </div>
+
+                <!-- List Kategori Menu -->
+                <div id="categoryList" class="space-y-3">
+                    <!-- Render dinamis via JS -->
+                </div>
+            </div>
+
+            <!-- VIEW 2: HALAMAN LAPORAN BULAN SEBELUMNYA -->
+            <div id="reportsView" class="space-y-4 hidden pt-6">
+                <div>
+                    <h2 class="text-base font-extrabold text-slate-800">Riwayat Laporan Bulanan</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Arsip pengeluaran bulan sebelumnya dari Firestore.</p>
+                </div>
+                
+                <div id="reportsList" class="space-y-3">
+                    <div class="text-center py-12 text-slate-400 text-xs">Memuat arsip laporan...</div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FLOATING ACTION BUTTON (Catat Pengeluaran) -->
+        <div id="fabContainer" class="absolute bottom-10 left-0 right-0 p-5 bg-gradient-to-t from-slate-100 via-slate-100/90 to-transparent z-20 flex justify-center">
+            <button onclick="openModal()" class="w-full max-w-sm bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl shadow-xl shadow-blue-600/30 flex justify-center items-center gap-2 smooth-transition transform active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                Catat Pengeluaran
+            </button>
+        </div>
+
+        <!-- MIT LICENSE FOOTER -->
+        <footer class="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-200 py-2 text-center text-[10px] text-slate-500 z-30">
+            © 2026 Jembar Muhammad Firdiana. Distributed under the <a href="https://opensource.org/licenses/MIT" target="_blank" class="underline text-blue-600">MIT License</a>.
+        </footer>
+    </div>
+
+    <!-- MODAL CATAT PENGELUARAN -->
+    <div id="expenseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden justify-center items-end sm:items-center p-0 sm:p-4 z-50 smooth-transition">
+        <div class="bg-white w-full max-w-md rounded-t-[32px] sm:rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h2 class="text-base font-bold text-slate-800">Catat Pengeluaran Baru</h2>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl p-1">&times;</button>
+            </div>
+            
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Kategori Anggaran</label>
+                <select id="expenseCategory" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none smooth-transition"></select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Keterangan</label>
+                <input type="text" id="expenseTitle" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none smooth-transition" placeholder="Cth: Beli Es Teh">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Nominal (Rp)</label>
+                <input type="number" id="expenseAmount" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none smooth-transition" placeholder="0">
+            </div>
+
+            <button onclick="saveExpense()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl shadow-lg shadow-blue-600/20 smooth-transition">
+                Simpan Pengeluaran
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL PILIH BULAN & TAHUN ROLLER PICKER (TRANSPARENT HIGHLIGHT & JELAS) -->
+    <div id="archiveModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden justify-center items-center p-4 z-50">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-5">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h2 class="text-base font-bold text-slate-800">Arsip Periode Baru</h2>
+                <button onclick="closeArchiveModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl p-1">&times;</button>
+            </div>
+            
+            <p class="text-xs text-slate-500 text-center">Geser roda atau gunakan tombol panah untuk memilih periode:</p>
+
+            <!-- Roda Roller Picker Container -->
+            <div class="grid grid-cols-2 gap-4">
+                
+                <!-- Kolom Bulan -->
+                <div class="flex flex-col items-center">
+                    <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">Bulan</span>
+                    <button onclick="scrollWheel('monthWheel', -44)" class="w-full bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-600 py-2 rounded-xl font-bold text-xs mb-2 transition flex justify-center items-center shadow-sm">
+                        ▲
+                    </button>
+                    <div class="relative w-full h-[132px] bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-inner">
+                        <!-- Kotak sorot transparan agar teks di tengah tetap terlihat jelas -->
+                        <div class="absolute inset-x-0 top-[44px] h-[44px] bg-blue-50/50 border-y-2 border-blue-600 pointer-events-none z-10 shadow-sm"></div>
+                        <div id="monthWheel" class="wheel-picker h-full overflow-y-auto relative text-center text-sm">
+                            <div style="height: 44px;" class="pointer-events-none"></div>
+                            <!-- Diisi via JS -->
+                            <div style="height: 44px;" class="pointer-events-none"></div>
+                        </div>
+                    </div>
+                    <button onclick="scrollWheel('monthWheel', 44)" class="w-full bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-600 py-2 rounded-xl font-bold text-xs mt-2 transition flex justify-center items-center shadow-sm">
+                        ▼
+                    </button>
+                </div>
+
+                <!-- Kolom Tahun -->
+                <div class="flex flex-col items-center">
+                    <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">Tahun</span>
+                    <button onclick="scrollWheel('yearWheel', -44)" class="w-full bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-600 py-2 rounded-xl font-bold text-xs mb-2 transition flex justify-center items-center shadow-sm">
+                        ▲
+                    </button>
+                    <div class="relative w-full h-[132px] bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-inner">
+                        <!-- Kotak sorot transparan agar teks di tengah tetap terlihat jelas -->
+                        <div class="absolute inset-x-0 top-[44px] h-[44px] bg-blue-50/50 border-y-2 border-blue-600 pointer-events-none z-10 shadow-sm"></div>
+                        <div id="yearWheel" class="wheel-picker h-full overflow-y-auto relative text-center text-sm">
+                            <div style="height: 44px;" class="pointer-events-none"></div>
+                            <!-- Diisi via JS -->
+                            <div style="height: 44px;" class="pointer-events-none"></div>
+                        </div>
+                    </div>
+                    <button onclick="scrollWheel('yearWheel', 44)" class="w-full bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-600 py-2 rounded-xl font-bold text-xs mt-2 transition flex justify-center items-center shadow-sm">
+                        ▼
+                    </button>
+                </div>
+
+            </div>
+
+            <button onclick="confirmAndArchive()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl shadow-lg shadow-blue-600/20 smooth-transition">
+                Arsipkan & Mulai Bulan Baru
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI HAPUS LAPORAN -->
+    <div id="deleteModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden justify-center items-center p-4 z-50">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 border border-rose-100">
+            <div class="flex items-center gap-3 text-rose-600">
+                <div class="p-3 bg-rose-50 rounded-2xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-800 text-sm">Hapus Laporan Ini?</h3>
+                    <p class="text-xs text-slate-500">Tindakan ini tidak dapat dibatalkan.</p>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-2xl border border-slate-200 leading-relaxed">
+                Untuk konfirmasi, ketik ulang teks <strong id="targetKeyword" class="text-rose-600 select-all"></strong> di bawah ini:
+            </p>
+
+            <input type="text" id="confirmInput" oninput="checkDeleteConfirmation()" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm focus:ring-2 focus:ring-rose-500 outline-none" placeholder="Ketik teks konfirmasi...">
+
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeDeleteModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-2xl text-xs smooth-transition">Batal</button>
+                <button id="finalDeleteBtn" onclick="executeDeleteReport()" disabled class="flex-1 bg-rose-600 opacity-40 cursor-not-allowed hover:bg-rose-700 text-white font-semibold py-3 rounded-2xl text-xs smooth-transition shadow-lg shadow-rose-600/20">Saya Mengerti, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT UTAMA & FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhmvhrfOrgp95UJHbjFT1DYvyIvjiUuPw",
+            authDomain: "mtracker-e7181.firebaseapp.com",
+            projectId: "mtracker-e7181",
+            storageBucket: "mtracker-e7181.firebasestorage.app",
+            messagingSenderId: "769783432330",
+            appId: "1:769783432330:web:676bc3519a369404bad973"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const categories = [
+            { id: '1', name: 'Jajan', paymentMethod: 'TF', subCategories: [{ name: 'Makan/minum diluar', allocatedAmount: 100000 }, { name: 'Main', allocatedAmount: 200000 }] },
+            { id: '2', name: 'Kas', paymentMethod: 'Cash', subCategories: [{ name: 'Kas Paskib', allocatedAmount: 25000 }, { name: 'Kas Badmin', allocatedAmount: 45000 }, { name: 'Kas Sekolah', allocatedAmount: 20000 }] },
+            { id: '3', name: 'Sehari-hari', paymentMethod: 'TF', subCategories: [{ name: 'Kuota', allocatedAmount: 60000 }] },
+            { id: '4', name: 'Investasi', paymentMethod: 'TF', subCategories: [{ name: 'Buku', allocatedAmount: 50000 }] },
+            { id: '5', name: 'Lainnya', paymentMethod: 'Cash', subCategories: [{ name: 'Parfum', allocatedAmount: 150000 }, { name: 'Skincare', allocatedAmount: 60000 }] }
+        ];
+
+        let expenses = [];
+        let selectedReportIdToDelete = null;
+        let requiredDeleteKeyword = "";
+
+        const monthsData = [
+            { val: "01", name: "Januari" }, { val: "02", name: "Februari" },
+            { val: "03", name: "Maret" }, { val: "04", name: "April" },
+            { val: "05", name: "Mei" }, { val: "06", name: "Juni" },
+            { val: "07", name: "Juli" }, { val: "08", name: "Agustus" },
+            { val: "09", name: "September" }, { val: "10", name: "Oktober" },
+            { val: "11", name: "November" }, { val: "12", name: "Desember" }
+        ];
+
+        function initWheelPickers() {
+            const monthWheel = document.getElementById('monthWheel');
+            const yearWheel = document.getElementById('yearWheel');
+
+            let monthHtml = '<div style="height: 44px;" class="pointer-events-none"></div>';
+            monthsData.forEach(m => {
+                monthHtml += `<div class="wheel-item text-slate-700 font-semibold" data-value="${m.val}">${m.name}</div>`;
+            });
+            monthHtml += '<div style="height: 44px;" class="pointer-events-none"></div>';
+            monthWheel.innerHTML = monthHtml;
+
+            let yearHtml = '<div style="height: 44px;" class="pointer-events-none"></div>';
+            for (let y = 2000; y <= 2050; y++) {
+                yearHtml += `<div class="wheel-item text-slate-700 font-semibold" data-value="${y}">${y}</div>`;
+            }
+            yearHtml += '<div style="height: 44px;" class="pointer-events-none"></div>';
+            yearWheel.innerHTML = yearHtml;
+
+            setTimeout(() => {
+                const currentMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+                const currentYear = new Date().getFullYear();
+                scrollToWheelValue('monthWheel', currentMonth);
+                scrollToWheelValue('yearWheel', currentYear);
+                updateWheelStyles('monthWheel');
+                updateWheelStyles('yearWheel');
+            }, 50);
+
+            monthWheel.addEventListener('scroll', () => updateWheelStyles('monthWheel'));
+            yearWheel.addEventListener('scroll', () => updateWheelStyles('yearWheel'));
+        }
+
+        window.scrollWheel = function(wheelId, offset) {
+            const wheel = document.getElementById(wheelId);
+            wheel.scrollBy({ top: offset, behavior: 'smooth' });
+        }
+
+        function scrollToWheelValue(wheelId, val) {
+            const wheel = document.getElementById(wheelId);
+            const items = wheel.querySelectorAll('.wheel-item');
+            for (let item of items) {
+                if (item.getAttribute('data-value') == val) {
+                    wheel.scrollTop = item.offsetTop - 44;
+                    break;
+                }
+            }
+        }
+
+        function updateWheelStyles(wheelId) {
+            const wheel = document.getElementById(wheelId);
+            const items = wheel.querySelectorAll('.wheel-item');
+            const wheelCenter = wheel.scrollTop + 66;
+
+            items.forEach(item => {
+                const itemCenter = item.offsetTop + 22;
+                const distance = Math.abs(wheelCenter - itemCenter);
+                
+                if (distance < 22) {
+                    item.className = "wheel-item text-blue-700 font-black text-base scale-105 transition-all duration-150";
+                } else if (distance < 55) {
+                    item.className = "wheel-item text-slate-500 font-medium opacity-70 scale-100 transition-all duration-150";
+                } else {
+                    item.className = "wheel-item text-slate-300 font-normal opacity-30 scale-95 transition-all duration-150";
+                }
+            });
+        }
+
+        function getSelectedWheelValue(wheelId) {
+            const wheel = document.getElementById(wheelId);
+            const items = wheel.querySelectorAll('.wheel-item');
+            const wheelCenter = wheel.scrollTop + 66;
+            let closestVal = items[0].getAttribute('data-value');
+            let minDistance = Infinity;
+
+            items.forEach(item => {
+                const itemCenter = item.offsetTop + 22;
+                const distance = Math.abs(wheelCenter - itemCenter);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestVal = item.getAttribute('data-value');
+                }
+            });
+            return closestVal;
+        }
+
+        initWheelPickers();
+
+        function getCategoryAllocated(cat) {
+            return cat.subCategories.reduce((sum, sub) => sum + sub.allocatedAmount, 0);
+        }
+
+        function getSpentForCategory(categoryId) {
+            return expenses.filter(e => e.categoryId === categoryId).reduce((sum, e) => sum + e.amount, 0);
+        }
+
+        function formatIDR(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        window.switchTab = function(tab) {
+            const homeView = document.getElementById('homeView');
+            const reportsView = document.getElementById('reportsView');
+            const tabHomeBtn = document.getElementById('tabHomeBtn');
+            const tabReportsBtn = document.getElementById('tabReportsBtn');
+            const fabContainer = document.getElementById('fabContainer');
+
+            if (tab === 'home') {
+                homeView.classList.remove('hidden');
+                reportsView.classList.add('hidden');
+                tabHomeBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
+                tabReportsBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
+                fabContainer.classList.remove('hidden');
+            } else {
+                homeView.classList.add('hidden');
+                reportsView.classList.remove('hidden');
+                tabReportsBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
+                tabHomeBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
+                fabContainer.classList.add('hidden');
+                loadReports();
+            }
+        }
+
+        window.renderApp = function() {
+            const listEl = document.getElementById('categoryList');
+            listEl.innerHTML = '';
+
+            let totalAllocatedAll = 0;
+            let totalSpentAll = 0;
+            let cashAllocated = 0, cashSpent = 0;
+            let cashlessAllocated = 0, cashlessSpent = 0;
+
+            categories.forEach(cat => {
+                const allocated = getCategoryAllocated(cat);
+                const spent = getSpentForCategory(cat.id);
+                const remaining = allocated - spent;
+
+                totalAllocatedAll += allocated;
+                totalSpentAll += spent;
+
+                if (cat.paymentMethod === 'Cash') {
+                    cashAllocated += allocated;
+                    cashSpent += spent;
+                } else {
+                    cashlessAllocated += allocated;
+                    cashlessSpent += spent;
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white border border-slate-100 rounded-3xl p-4 shadow-md shadow-slate-200/50 hover:shadow-lg smooth-transition flex justify-between items-center";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-slate-800 text-sm">${cat.name}</h3>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cat.paymentMethod === 'Cash' ? 'bg-blue-50 text-blue-600' : 'bg-indigo-50 text-indigo-600'}">${cat.paymentMethod}</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Alokasi: ${formatIDR(allocated)} | Pakai: ${formatIDR(spent)}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-slate-400 uppercase font-bold">Sisa</p>
+                        <p class="text-sm font-extrabold ${remaining < 0 ? 'text-rose-500' : 'text-emerald-600'}">${formatIDR(remaining)}</p>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            document.getElementById('totalAllocated').innerText = formatIDR(totalAllocatedAll);
+            document.getElementById('totalSpent').innerText = formatIDR(totalSpentAll);
+            document.getElementById('totalRemaining').innerText = formatIDR(totalAllocatedAll - totalSpentAll);
+
+            document.getElementById('cashAllocated').innerText = formatIDR(cashAllocated);
+            document.getElementById('cashRemaining').innerText = formatIDR(cashAllocated - cashSpent);
+            document.getElementById('cashlessAllocated').innerText = formatIDR(cashlessAllocated);
+            document.getElementById('cashlessRemaining').innerText = formatIDR(cashlessAllocated - cashlessSpent);
+        }
+
+        window.openModal = function() {
+            const selectEl = document.getElementById('expenseCategory');
+            selectEl.innerHTML = '';
+            categories.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat.id;
+                opt.text = `${cat.name} [${cat.paymentMethod}] (Alokasi: ${formatIDR(getCategoryAllocated(cat))})`;
+                selectEl.appendChild(opt);
+            });
+            document.getElementById('expenseModal').classList.remove('hidden');
+            document.getElementById('expenseModal').classList.add('flex');
+        }
+
+        window.closeModal = function() {
+            document.getElementById('expenseModal').classList.add('hidden');
+            document.getElementById('expenseModal').classList.remove('flex');
+            document.getElementById('expenseTitle').value = '';
+            document.getElementById('expenseAmount').value = '';
+        }
+
+        window.saveExpense = function() {
+            const categoryId = document.getElementById('expenseCategory').value;
+            const title = document.getElementById('expenseTitle').value;
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+
+            if (title && !isNaN(amount) && amount > 0) {
+                expenses.push({ categoryId, title, amount, date: new Date() });
+                window.closeModal();
+                window.renderApp();
+            } else {
+                alert('Mohon isi keterangan dan nominal pengeluaran dengan benar!');
+            }
+        }
+
+        window.openArchiveModal = function() {
+            document.getElementById('archiveModal').classList.remove('hidden');
+            document.getElementById('archiveModal').classList.add('flex');
+        }
+
+        window.closeArchiveModal = function() {
+            document.getElementById('archiveModal').classList.add('hidden');
+            document.getElementById('archiveModal').classList.remove('flex');
+        }
+
+        window.confirmAndArchive = async function() {
+            const monthVal = getSelectedWheelValue('monthWheel');
+            const yearVal = getSelectedWheelValue('yearWheel');
+            const monthKey = `${yearVal}-${monthVal}`;
+
+            try {
+                const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
+                
+                await addDoc(collection(db, "monthly_archives"), {
+                    monthKey: monthKey,
+                    timestamp: serverTimestamp(),
+                    total_expenses: totalExpenses,
+                    expenses: expenses
+                });
+
+                expenses = [];
+                window.closeArchiveModal();
+                window.renderApp();
+                alert(`Berhasil! Data periode ${monthKey} telah diarsipkan.`);
+            } catch (e) {
+                alert('Gagal menyimpan ke Firestore: ' + e.message);
+            }
+        }
+
+        async function loadReports() {
+            const reportsListEl = document.getElementById('reportsList');
+            reportsListEl.innerHTML = '<div class="text-center py-8 text-slate-400 text-xs">Memuat arsip laporan...</div>';
+            
+            try {
+                const querySnapshot = await getDocs(collection(db, "monthly_archives"));
+                reportsListEl.innerHTML = '';
+
+                if (querySnapshot.empty) {
+                    reportsListEl.innerHTML = '<div class="text-center py-12 text-slate-400 text-sm">Belum ada riwayat laporan bulan sebelumnya.</div>';
+                    return;
+                }
+
+                querySnapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const docId = docSnap.id;
+                    const periodName = data.monthKey || 'Periode Arsip';
+
+                    const card = document.createElement('div');
+                    card.className = "bg-white border border-slate-100 rounded-3xl p-4 shadow-md shadow-slate-200/50";
+                    
+                    let expenseItemsHtml = '';
+                    if (data.expenses && data.expenses.length > 0) {
+                        expenseItemsHtml = data.expenses.map(e => `<li class="text-slate-600 text-xs flex justify-between py-0.5"><span>${e.title}</span><span class="font-semibold">${formatIDR(e.amount)}</span></li>`).join('');
+                    } else {
+                        expenseItemsHtml = '<li class="text-slate-400 text-xs italic">Tidak ada rincian pengeluaran tercatat.</li>';
+                    }
+
+                    card.innerHTML = `
+                        <div class="flex justify-between items-center mb-2 border-b pb-2">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">Periode: ${periodName}</h3>
+                                <span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full inline-block mt-1">Total: ${formatIDR(data.total_expenses || 0)}</span>
+                            </div>
+                            <button onclick="promptDeleteReport('${docId}', '${periodName}')" class="p-2 text-rose-500 hover:bg-rose-50 rounded-2xl smooth-transition" title="Hapus Laporan">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            </button>
+                        </div>
+                        <ul class="space-y-1 mt-2">
+                            ${expenseItemsHtml}
+                        </ul>
+                    `;
+                    reportsListEl.appendChild(card);
+                });
+            } catch (e) {
+                reportsListEl.innerHTML = `<div class="text-center py-8 text-rose-500 text-xs">Gagal memuat laporan: ${e.message}</div>`;
+            }
+        }
+
+        window.promptDeleteReport = function(docId, periodName) {
+            selectedReportIdToDelete = docId;
+            requiredDeleteKeyword = `hapus-${periodName}`;
+            
+            document.getElementById('targetKeyword').innerText = requiredDeleteKeyword;
+            document.getElementById('confirmInput').value = '';
+            document.getElementById('finalDeleteBtn').disabled = true;
+            document.getElementById('finalDeleteBtn').className = "flex-1 bg-rose-600 opacity-40 cursor-not-allowed hover:bg-rose-700 text-white font-semibold py-3 rounded-2xl text-xs smooth-transition shadow-lg shadow-rose-600/20";
+            
+            document.getElementById('deleteModal').classList.remove('hidden');
+            document.getElementById('deleteModal').classList.add('flex');
+        }
+
+        window.closeDeleteModal = function() {
+            document.getElementById('deleteModal').classList.add('hidden');
+            document.getElementById('deleteModal').classList.remove('flex');
+            selectedReportIdToDelete = null;
+        }
+
+        window.checkDeleteConfirmation = function() {
+            const inputVal = document.getElementById('confirmInput').value;
+            const btn = document.getElementById('finalDeleteBtn');
+
+            if (inputVal === requiredDeleteKeyword) {
+                btn.disabled = false;
+                btn.className = "flex-1 bg-rose-600 opacity-100 hover:bg-rose-700 text-white font-semibold py-3 rounded-2xl text-xs smooth-transition shadow-lg shadow-rose-600/20";
+            } else {
+                btn.disabled = true;
+                btn.className = "flex-1 bg-rose-600 opacity-40 cursor-not-allowed hover:bg-rose-700 text-white font-semibold py-3 rounded-2xl text-xs smooth-transition shadow-lg shadow-rose-600/20";
+            }
+        }
+
+        window.executeDeleteReport = async function() {
+            if (!selectedReportIdToDelete) return;
+            try {
+                await deleteDoc(doc(db, "monthly_archives", selectedReportIdToDelete));
+                window.closeDeleteModal();
+                loadReports();
+                alert('Laporan berhasil dihapus dari arsip Firestore.');
+            } catch (e) {
+                alert('Gagal menghapus laporan: ' + e.message);
+            }
+        }
+
+        window.renderApp();
+    </script>
+</body>
+</html>
