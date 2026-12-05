@@ -27,79 +27,99 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased flex justify-center min-h-screen">
 
-    <div class="w-full max-w-md bg-slate-50 shadow-2xl flex flex-col min-h-screen relative overflow-hidden">
+    <!-- Kontainer Utama: Beradaptasi otomatis dari Mobile (max-w-md) ke Desktop (max-w-4xl / 5xl) -->
+    <div class="w-full max-w-md md:max-w-4xl lg:max-w-5xl bg-slate-50 shadow-2xl flex flex-col min-h-screen relative overflow-hidden md:my-6 md:rounded-[36px] md:border md:border-slate-200">
         
         <!-- HEADER ALA DASHBOARD REFERENSI -->
-        <header class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white p-6 pb-14 rounded-b-[36px] shadow-lg relative z-20">
-            <div class="flex justify-between items-center">
+        <header class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white p-6 pb-14 rounded-b-[36px] md:rounded-b-[48px] shadow-lg relative z-20">
+            <div class="flex justify-between items-center max-w-4xl mx-auto">
                 <div>
-                    <h1 class="text-xl font-extrabold tracking-tight">Dashboard MTracker</h1>
-                    <p class="text-xs text-blue-100 opacity-80 mt-0.5">Kelola Anggaran & Pengeluaran</p>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Dashboard MTracker</h1>
+                    <p class="text-xs md:text-sm text-blue-100 opacity-80 mt-0.5">Kelola Anggaran & Pengeluaran dengan Mudah</p>
                 </div>
                 <!-- Navigasi Tab Header -->
                 <div class="flex bg-white/10 p-1 rounded-2xl backdrop-blur-md border border-white/20">
-                    <button onclick="switchTab('home')" id="tabHomeBtn" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition">Utama</button>
-                    <button onclick="switchTab('reports')" id="tabReportsBtn" class="px-3 py-1.5 text-xs font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition">Laporan</button>
+                    <button onclick="switchTab('home')" id="tabHomeBtn" class="px-3.5 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition">Utama</button>
+                    <button onclick="switchTab('reports')" id="tabReportsBtn" class="px-3.5 py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition">Laporan</button>
                 </div>
             </div>
         </header>
 
         <!-- KONTEN UTAMA DENGAN JARAK AMAN -->
-        <main class="flex-1 px-5 -mt-6 pb-32 overflow-y-auto space-y-4 z-10">
+        <main class="flex-1 px-5 md:px-8 -mt-6 pb-32 overflow-y-auto space-y-4 md:space-y-6 z-10 max-w-4xl mx-auto w-full">
             
             <!-- VIEW 1: HALAMAN UTAMA -->
-            <div id="homeView" class="space-y-4 pt-2">
+            <div id="homeView" class="space-y-4 md:space-y-6 pt-2">
                 
                 <!-- Kartu Ringkasan Utama (Floating Card) -->
-                <section class="bg-white/95 backdrop-blur-md border border-white p-5 rounded-3xl shadow-xl shadow-blue-900/5 grid grid-cols-3 gap-2 text-center">
+                <section class="bg-white/95 backdrop-blur-md border border-white p-5 md:p-6 rounded-3xl shadow-xl shadow-blue-900/5 grid grid-cols-3 gap-2 text-center">
                     <div>
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Anggaran</p>
-                        <p id="totalAllocated" class="text-xs sm:text-sm font-extrabold text-blue-600 mt-1">Rp 0</p>
+                        <p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-wider">Anggaran</p>
+                        <p id="totalAllocated" class="text-xs sm:text-sm md:text-lg font-extrabold text-blue-600 mt-1">Rp 0</p>
                     </div>
                     <div>
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Terpakai</p>
-                        <p id="totalSpent" class="text-xs sm:text-sm font-extrabold text-orange-500 mt-1">Rp 0</p>
+                        <p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-wider">Terpakai</p>
+                        <p id="totalSpent" class="text-xs sm:text-sm md:text-lg font-extrabold text-orange-500 mt-1">Rp 0</p>
                     </div>
                     <div>
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Sisa Uang</p>
-                        <p id="totalRemaining" class="text-xs sm:text-sm font-extrabold text-emerald-600 mt-1">Rp 0</p>
+                        <p class="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-wider">Sisa Uang</p>
+                        <p id="totalRemaining" class="text-xs sm:text-sm md:text-lg font-extrabold text-emerald-600 mt-1">Rp 0</p>
                     </div>
                 </section>
 
                 <!-- Grid Kartu Cash vs Cashless -->
-                <section class="grid grid-cols-2 gap-3">
-                    <div class="bg-white p-4 rounded-3xl shadow-md shadow-slate-200 border border-slate-100 smooth-transition hover:shadow-lg">
-                        <p class="text-xs font-bold text-blue-600 flex items-center gap-1">💰 Cash</p>
-                        <p id="cashRemaining" class="text-base font-extrabold text-slate-800 mt-1.5">Rp 0</p>
-                        <p class="text-[10px] text-slate-400 mt-1">Alokasi: <span id="cashAllocated" class="font-medium">Rp 0</span></p>
+                <section class="grid grid-cols-2 gap-3 md:gap-4">
+                    <div class="bg-white p-4 md:p-5 rounded-3xl shadow-md shadow-slate-200 border border-slate-100 smooth-transition hover:shadow-lg">
+                        <p class="text-xs md:text-sm font-bold text-blue-600 flex items-center gap-1">💰 Cash</p>
+                        <p id="cashRemaining" class="text-base md:text-xl font-extrabold text-slate-800 mt-1.5">Rp 0</p>
+                        <p class="text-[10px] md:text-xs text-slate-400 mt-1">Alokasi: <span id="cashAllocated" class="font-medium">Rp 0</span></p>
                     </div>
-                    <div class="bg-white p-4 rounded-3xl shadow-md shadow-slate-200 border border-slate-100 smooth-transition hover:shadow-lg">
-                        <p class="text-xs font-bold text-indigo-600 flex items-center gap-1">💳 Cashless</p>
-                        <p id="cashlessRemaining" class="text-base font-extrabold text-slate-800 mt-1.5">Rp 0</p>
-                        <p class="text-[10px] text-slate-400 mt-1">Alokasi: <span id="cashlessAllocated" class="font-medium">Rp 0</span></p>
+                    <div class="bg-white p-4 md:p-5 rounded-3xl shadow-md shadow-slate-200 border border-slate-100 smooth-transition hover:shadow-lg">
+                        <p class="text-xs md:text-sm font-bold text-indigo-600 flex items-center gap-1">💳 Cashless</p>
+                        <p id="cashlessRemaining" class="text-base md:text-xl font-extrabold text-slate-800 mt-1.5">Rp 0</p>
+                        <p class="text-[10px] md:text-xs text-slate-400 mt-1">Alokasi: <span id="cashlessAllocated" class="font-medium">Rp 0</span></p>
                     </div>
                 </section>
 
-                <!-- Sub Header & Tombol Bulan Baru -->
-                <div class="pt-2 flex justify-between items-center px-1">
-                    <span class="font-bold text-slate-700 text-sm">Sisa Saldo Per Kategori</span>
-                    <button onclick="openArchiveModal()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold px-3.5 py-2 rounded-2xl flex items-center gap-1.5 border border-rose-200/60 shadow-sm smooth-transition">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                        Bulan Baru
-                    </button>
+                <!-- TATA LETAK DESKTOP: MENGGUNAKAN GRID 2 KOLOM (Kiri: Kategori, Kanan: Daftar Pengeluaran) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    
+                    <!-- Kolom Kiri: Sisa Saldo Per Kategori -->
+                    <div class="space-y-3">
+                        <div class="pt-2 flex justify-between items-center px-1">
+                            <span class="font-bold text-slate-700 text-sm md:text-base">Sisa Saldo Per Kategori</span>
+                            <button onclick="openArchiveModal()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold px-3.5 py-2 rounded-2xl flex items-center gap-1.5 border border-rose-200/60 shadow-sm smooth-transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                                Bulan Baru
+                            </button>
+                        </div>
+                        <div id="categoryList" class="space-y-3">
+                            <!-- Render dinamis via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Daftar Pengeluaran Bulan Ini -->
+                    <div class="space-y-3">
+                        <div class="pt-2 md:pt-0 flex justify-between items-center px-1">
+                            <span class="font-bold text-slate-700 text-sm md:text-base">Daftar Pengeluaran Bulan Ini</span>
+                            <span id="expenseCountBadge" class="text-[10px] md:text-xs bg-blue-100 text-blue-700 font-bold px-2.5 py-0.5 rounded-full">0 Item</span>
+                        </div>
+                        <div id="allExpensesList" class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+                            <div class="bg-white border border-slate-100 rounded-2xl p-4 text-center text-slate-400 text-xs shadow-sm">
+                                Belum ada pengeluaran yang dicatat.
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- List Kategori Menu -->
-                <div id="categoryList" class="space-y-3">
-                    <!-- Render dinamis via JS -->
-                </div>
             </div>
 
             <!-- VIEW 2: HALAMAN LAPORAN BULAN SEBELUMNYA -->
             <div id="reportsView" class="space-y-4 hidden pt-6">
                 <div>
-                    <h2 class="text-base font-extrabold text-slate-800">Riwayat Laporan Bulanan</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Arsip pengeluaran bulan sebelumnya dari Firestore.</p>
+                    <h2 class="text-base md:text-lg font-extrabold text-slate-800">Riwayat Laporan Bulanan</h2>
+                    <p class="text-xs md:text-sm text-slate-500 mt-0.5">Arsip pengeluaran bulan sebelumnya dari Firestore.</p>
                 </div>
                 
                 <div id="reportsList" class="space-y-3">
@@ -111,7 +131,7 @@
 
         <!-- FLOATING ACTION BUTTON (Catat Pengeluaran) -->
         <div id="fabContainer" class="absolute bottom-10 left-0 right-0 p-5 bg-gradient-to-t from-slate-100 via-slate-100/90 to-transparent z-20 flex justify-center">
-            <button onclick="openModal()" class="w-full max-w-sm bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl shadow-xl shadow-blue-600/30 flex justify-center items-center gap-2 smooth-transition transform active:scale-95">
+            <button onclick="openModal()" class="w-full max-w-sm md:max-w-md bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl shadow-xl shadow-blue-600/30 flex justify-center items-center gap-2 smooth-transition transform active:scale-95">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
                 Catat Pengeluaran
             </button>
@@ -124,8 +144,8 @@
     </div>
 
     <!-- MODAL CATAT PENGELUARAN -->
-    <div id="expenseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden justify-center items-end sm:items-center p-0 sm:p-4 z-50 smooth-transition">
-        <div class="bg-white w-full max-w-md rounded-t-[32px] sm:rounded-3xl p-6 shadow-2xl space-y-4">
+    <div id="expenseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden justify-center items-end md:items-center p-0 md:p-4 z-50 smooth-transition">
+        <div class="bg-white w-full max-w-md rounded-t-[32px] md:rounded-3xl p-6 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b pb-3">
                 <h2 class="text-base font-bold text-slate-800">Catat Pengeluaran Baru</h2>
                 <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl p-1">&times;</button>
@@ -152,7 +172,7 @@
         </div>
     </div>
 
-    <!-- MODAL PILIH BULAN & TAHUN ROLLER PICKER (TRANSPARENT HIGHLIGHT & JELAS) -->
+    <!-- MODAL PILIH BULAN & TAHUN ROLLER PICKER -->
     <div id="archiveModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden justify-center items-center p-4 z-50">
         <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-5">
             <div class="flex justify-between items-center border-b pb-3">
@@ -172,11 +192,9 @@
                         ▲
                     </button>
                     <div class="relative w-full h-[132px] bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-inner">
-                        <!-- Kotak sorot transparan agar teks di tengah tetap terlihat jelas -->
                         <div class="absolute inset-x-0 top-[44px] h-[44px] bg-blue-50/50 border-y-2 border-blue-600 pointer-events-none z-10 shadow-sm"></div>
                         <div id="monthWheel" class="wheel-picker h-full overflow-y-auto relative text-center text-sm">
                             <div style="height: 44px;" class="pointer-events-none"></div>
-                            <!-- Diisi via JS -->
                             <div style="height: 44px;" class="pointer-events-none"></div>
                         </div>
                     </div>
@@ -192,11 +210,9 @@
                         ▲
                     </button>
                     <div class="relative w-full h-[132px] bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-inner">
-                        <!-- Kotak sorot transparan agar teks di tengah tetap terlihat jelas -->
                         <div class="absolute inset-x-0 top-[44px] h-[44px] bg-blue-50/50 border-y-2 border-blue-600 pointer-events-none z-10 shadow-sm"></div>
                         <div id="yearWheel" class="wheel-picker h-full overflow-y-auto relative text-center text-sm">
                             <div style="height: 44px;" class="pointer-events-none"></div>
-                            <!-- Diisi via JS -->
                             <div style="height: 44px;" class="pointer-events-none"></div>
                         </div>
                     </div>
@@ -385,14 +401,14 @@
             if (tab === 'home') {
                 homeView.classList.remove('hidden');
                 reportsView.classList.add('hidden');
-                tabHomeBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
-                tabReportsBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
+                tabHomeBtn.className = "px-3.5 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
+                tabReportsBtn.className = "px-3.5 py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
                 fabContainer.classList.remove('hidden');
             } else {
                 homeView.classList.add('hidden');
                 reportsView.classList.remove('hidden');
-                tabReportsBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
-                tabHomeBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
+                tabReportsBtn.className = "px-3.5 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
+                tabHomeBtn.className = "px-3.5 py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
                 fabContainer.classList.add('hidden');
                 loadReports();
             }
@@ -428,18 +444,52 @@
                 card.innerHTML = `
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-slate-800 text-sm">${cat.name}</h3>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cat.paymentMethod === 'Cash' ? 'bg-blue-50 text-blue-600' : 'bg-indigo-50 text-indigo-600'}">${cat.paymentMethod}</span>
+                            <h3 class="font-bold text-slate-800 text-sm md:text-base">${cat.name}</h3>
+                            <span class="text-[10px] md:text-xs font-bold px-2 py-0.5 rounded-full ${cat.paymentMethod === 'Cash' ? 'bg-blue-50 text-blue-600' : 'bg-indigo-50 text-indigo-600'}">${cat.paymentMethod}</span>
                         </div>
-                        <p class="text-xs text-slate-400 mt-1">Alokasi: ${formatIDR(allocated)} | Pakai: ${formatIDR(spent)}</p>
+                        <p class="text-xs md:text-sm text-slate-400 mt-1">Alokasi: ${formatIDR(allocated)} | Pakai: ${formatIDR(spent)}</p>
                     </div>
                     <div class="text-right">
-                        <p class="text-[10px] text-slate-400 uppercase font-bold">Sisa</p>
-                        <p class="text-sm font-extrabold ${remaining < 0 ? 'text-rose-500' : 'text-emerald-600'}">${formatIDR(remaining)}</p>
+                        <p class="text-[10px] md:text-xs text-slate-400 uppercase font-bold">Sisa</p>
+                        <p class="text-sm md:text-base font-extrabold ${remaining < 0 ? 'text-rose-500' : 'text-emerald-600'}">${formatIDR(remaining)}</p>
                     </div>
                 `;
                 listEl.appendChild(card);
             });
+
+            // Render Daftar Semua Pengeluaran (Accumulated list)
+            const allExpensesListEl = document.getElementById('allExpensesList');
+            const expenseCountBadge = document.getElementById('expenseCountBadge');
+            allExpensesListEl.innerHTML = '';
+
+            expenseCountBadge.innerText = `${expenses.length} Item`;
+
+            if (expenses.length === 0) {
+                allExpensesListEl.innerHTML = `
+                    <div class="bg-white border border-slate-100 rounded-2xl p-4 text-center text-slate-400 text-xs shadow-sm">
+                        Belum ada pengeluaran yang dicatat.
+                    </div>
+                `;
+            } else {
+                [...expenses].reverse().forEach((exp) => {
+                    const catObj = categories.find(c => c.id === exp.categoryId);
+                    const catName = catObj ? catObj.name : 'Lainnya';
+                    
+                    const itemCard = document.createElement('div');
+                    itemCard.className = "bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm flex justify-between items-center";
+                    itemCard.innerHTML = `
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-800 text-xs md:text-sm">${exp.title}</span>
+                                <span class="text-[9px] md:text-xs bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded-md">${catName}</span>
+                            </div>
+                            <p class="text-[10px] md:text-xs text-slate-400 mt-0.5">${new Date(exp.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
+                        </div>
+                        <p class="text-xs md:text-sm font-extrabold text-orange-500">-${formatIDR(exp.amount)}</p>
+                    `;
+                    allExpensesListEl.appendChild(itemCard);
+                });
+            }
 
             document.getElementById('totalAllocated').innerText = formatIDR(totalAllocatedAll);
             document.getElementById('totalSpent').innerText = formatIDR(totalSpentAll);
@@ -542,7 +592,7 @@
                     
                     let expenseItemsHtml = '';
                     if (data.expenses && data.expenses.length > 0) {
-                        expenseItemsHtml = data.expenses.map(e => `<li class="text-slate-600 text-xs flex justify-between py-0.5"><span>${e.title}</span><span class="font-semibold">${formatIDR(e.amount)}</span></li>`).join('');
+                        expenseItemsHtml = data.expenses.map(e => `<li class="text-slate-600 text-xs md:text-sm flex justify-between py-0.5"><span>${e.title}</span><span class="font-semibold">${formatIDR(e.amount)}</span></li>`).join('');
                     } else {
                         expenseItemsHtml = '<li class="text-slate-400 text-xs italic">Tidak ada rincian pengeluaran tercatat.</li>';
                     }
@@ -550,8 +600,8 @@
                     card.innerHTML = `
                         <div class="flex justify-between items-center mb-2 border-b pb-2">
                             <div>
-                                <h3 class="font-bold text-slate-800 text-sm">Periode: ${periodName}</h3>
-                                <span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full inline-block mt-1">Total: ${formatIDR(data.total_expenses || 0)}</span>
+                                <h3 class="font-bold text-slate-800 text-sm md:text-base">Periode: ${periodName}</h3>
+                                <span class="text-[10px] md:text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full inline-block mt-1">Total: ${formatIDR(data.total_expenses || 0)}</span>
                             </div>
                             <button onclick="promptDeleteReport('${docId}', '${periodName}')" class="p-2 text-rose-500 hover:bg-rose-50 rounded-2xl smooth-transition" title="Hapus Laporan">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
