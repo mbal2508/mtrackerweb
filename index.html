@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>MTracker - Dashboard Anggaran & Tabungan</title>
+    <title>MTracker - Personal Money Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -47,15 +47,15 @@
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased flex justify-center min-h-screen smooth-transition">
 
-    <div class="w-full max-w-md md:max-w-4xl lg:max-w-5xl bg-slate-50 dark:bg-slate-900 shadow-2xl flex flex-col min-h-screen relative overflow-hidden md:my-6 md:rounded-[36px] md:border md:border-slate-200 dark:md:border-slate-800">
+    <div class="w-full max-w-md md:max-w-4xl lg:max-w-5xl bg-slate-50 dark:bg-slate-900 shadow-2xl flex flex-col min-h-screen relative overflow-hidden md:my-6 md:rounded-[36px] md:border md:border-slate-200 dark:md:border-slate-800 pb-28">
         
         <!-- HEADER DENGAN SUDUT MELENGKUNG DI BAGIAN BAWAH -->
-        <header class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white p-6 pb-12 rounded-b-[36px] md:rounded-b-[48px] shadow-lg relative z-20">
+        <header class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white p-6 pb-6 rounded-b-[36px] md:rounded-b-[48px] shadow-lg relative z-20">
             <div class="max-w-4xl mx-auto space-y-4">
                 <!-- Judul & Subheader + Dark Mode Toggle -->
                 <div class="flex justify-between items-center">
                     <div>
-                        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Dashboard MTracker</h1>
+                        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">MTracker - Personal Money Tracker</h1>
                         <p class="text-xs md:text-sm text-blue-100 opacity-80 mt-0.5" id="headerSubtitle">Periode Berjalan</p>
                     </div>
                     <button onclick="toggleDarkMode()" class="bg-white/15 hover:bg-white/25 p-2.5 rounded-2xl backdrop-blur-md border border-white/20 text-white smooth-transition" title="Ubah Mode Gelap/Terang">
@@ -74,7 +74,7 @@
         </header>
 
         <!-- KONTEN UTAMA DENGAN FLUID SWIPE GESTURE & STRICT OVERFLOW CLIPPING -->
-        <main id="mainContentArea" class="flex-1 px-5 md:px-8 mt-6 pb-36 relative z-10 max-w-4xl mx-auto w-full">
+        <main id="mainContentArea" class="flex-1 px-5 md:px-8 mt-6 pb-12 relative z-10 max-w-4xl mx-auto w-full">
             <div class="overflow-hidden w-full">
                 <div id="swipeableContainer" class="flex w-[200%] transition-transform duration-300 ease-out items-start">
                     
@@ -135,7 +135,7 @@
                             <div class="space-y-3">
                                 <div class="pt-2 flex justify-between items-center px-1">
                                     <span class="font-bold text-slate-700 dark:text-slate-200 text-sm md:text-base">Sisa Saldo & Progress Kategori</span>
-                                    <button onclick="openArchiveModal()" class="bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-600 dark:text-rose-400 text-xs font-semibold px-3.5 py-2 rounded-2xl flex items-center gap-1.5 border border-rose-200/60 dark:border-rose-900/50 shadow-sm smooth-transition">
+                                    <button onclick="openArchiveModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-2xl flex items-center gap-1.5 shadow-md shadow-rose-600/20 smooth-transition">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                         Bulan Baru
                                     </button>
@@ -164,35 +164,38 @@
 
                     </div>
 
-                    <!-- VIEW 2: HALAMAN LAPORAN BULAN SEBELUMNYA + PIE CHART -->
+                    <!-- VIEW 2: HALAMAN LAPORAN BULAN SEBELUMNYA + PIE CHART 3D ISOMETRIK (SAMPINGAN KANAN-KIRI) -->
                     <div id="reportsView" class="w-1/2 flex-shrink-0 pl-4 space-y-4 pt-2">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                             <div>
-                                <h2 class="text-base md:text-lg font-extrabold text-slate-800 dark:text-slate-100 text-left">Riwayat Laporan & Pie Chart Aktivitas</h2>
-                                <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-0.5 text-left">Analisis proporsi pengeluaran berdasarkan rincian aktivitas dari Firestore.</p>
+                                <h2 class="text-base md:text-lg font-extrabold text-slate-800 dark:text-slate-100 text-left">Riwayat Keuangan Bulanan</h2>
+                                <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-0.5 text-left">Analisis proporsi pengeluaran berdasarkan rincian aktivitas dari database.</p>
                             </div>
                         </div>
 
-                        <!-- KOTAK PIE CHART PROPORSI AKTIVITAS BULAN INI (Desain Rapi, Responsif, Tertata Seimbang) -->
+                        <!-- KOTAK PIE CHART 3D ISOMETRIK COMPACT & SIDE-BY-SIDE -->
                         <div class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 p-5 md:p-6 rounded-3xl shadow-lg space-y-4 relative text-left">
-                            <div class="flex justify-between items-center pr-8">
-                                <h3 id="pieChartTitle" class="font-bold text-sm md:text-base text-slate-800 dark:text-slate-200 text-left">Proporsi Pengeluaran Bulan Ini</h3>
-                            </div>
                             <!-- Tombol Download di Pojok Kanan Atas Container -->
                             <button onclick="exportReportsPNG()" class="absolute top-4 right-4 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-700/50 smooth-transition flex items-center justify-center shadow-sm" title="Unduh Laporan PNG">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                                 </svg>
                             </button>
+
+                            <!-- Judul Rata Kiri & Style Seragam dengan Card Lain -->
+                            <div class="pr-8">
+                                <h3 id="pieChartTitle" class="font-bold text-sm md:text-base text-slate-800 dark:text-slate-200 text-left">Proporsi Pengeluaran Bulan Ini</h3>
+                            </div>
                             
-                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center py-2">
+                            <!-- Tata Letak Sampingan (Kiri: Chart 3D Diperkecil, Kanan: Keterangan/Legenda) -->
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center py-1">
                                 <div class="lg:col-span-5 flex justify-center items-center relative">
-                                    <div class="w-44 h-44 sm:w-48 sm:h-48 relative flex items-center justify-center">
-                                        <canvas id="monthlyPieChart" width="180" height="180" class="w-full h-full"></canvas>
+                                    <div class="w-44 h-36 sm:w-48 sm:h-40 relative flex items-center justify-center">
+                                        <canvas id="monthlyPieChart" width="400" height="250" class="w-full h-auto"></canvas>
                                     </div>
                                 </div>
                                 <div class="lg:col-span-7 w-full">
-                                    <div id="pieChartLegend" class="grid grid-cols-1 gap-2 text-xs text-slate-600 dark:text-slate-300 w-full text-left max-h-56 overflow-y-auto pr-1">
+                                    <div id="pieChartLegend" class="grid grid-cols-1 gap-2 text-xs text-slate-600 dark:text-slate-300 w-full text-left max-h-48 overflow-y-auto pr-1">
                                         <!-- Legend loaded dynamically -->
                                     </div>
                                 </div>
@@ -208,16 +211,16 @@
             </div>
         </main>
 
-        <!-- FLOATING ACTION BUTTON -->
-        <div id="fabContainer" class="absolute bottom-10 left-0 right-0 p-5 bg-gradient-to-t from-slate-100 via-slate-100/90 dark:from-slate-950 dark:via-slate-950/90 to-transparent z-20 flex justify-center">
-            <button onclick="openModal()" class="w-full max-w-sm md:max-w-md bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-2xl shadow-xl shadow-blue-600/30 flex justify-center items-center gap-2 smooth-transition transform active:scale-95">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
-                Catat Pengeluaran
+        <!-- FLOATING ACTION BUTTON (FIXED DI BAWAH LAYAR USER DENGAN KONTAINER WARNA HEADER) -->
+        <div id="fabContainer" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md md:max-w-4xl lg:max-w-5xl bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 px-5 py-3.5 rounded-t-[28px] md:rounded-t-[36px] shadow-[0_-10px_25px_-5px_rgba(29,78,216,0.3)] border-t border-white/25 z-40 flex justify-center">
+            <button onclick="openModal()" class="w-full max-w-sm md:max-w-md bg-white hover:bg-blue-50 text-blue-700 font-bold py-3.5 rounded-2xl shadow-lg flex justify-center items-center gap-2 smooth-transition transform active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                Catat/Bayar
             </button>
         </div>
 
         <!-- FOOTER -->
-        <footer class="absolute bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-2 text-center text-[10px] text-slate-500 dark:text-slate-400 z-30">
+        <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-2 pb-1 text-center text-[10px] text-slate-500 dark:text-slate-400 z-10">
             © 2026 Jembar Muhammad Firdiana. Distributed under the <a href="https://opensource.org/licenses/MIT" target="_blank" class="underline text-blue-600 dark:text-blue-400">MIT License</a>.
         </footer>
     </div>
@@ -231,7 +234,7 @@
             </div>
             
             <div class="relative">
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Kategori Anggaran</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Kategori Amplop</label>
                 <div id="customCategoryDropdown" onclick="toggleCustomDropdown('categoryDropdownMenu', 'categoryDropdownArrow', event)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
                     <span id="selectedCategoryText" class="font-medium text-slate-800 dark:text-slate-200">Pilih Kategori</span>
                     <svg id="categoryDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
@@ -241,7 +244,7 @@
             </div>
 
             <div class="relative">
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Keterangan / Rincian</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Rincian Pengeluaran</label>
                 <div id="customSubCategoryDropdown" onclick="toggleCustomDropdown('subCategoryDropdownMenu', 'subCategoryDropdownArrow', event)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
                     <span id="selectedSubCategoryText" class="font-medium text-slate-800 dark:text-slate-200">Pilih Rincian</span>
                     <svg id="subCategoryDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
@@ -251,8 +254,8 @@
             </div>
 
             <div id="customTitleContainer" class="hidden">
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Keterangan Lainnya</label>
-                <input type="text" id="expenseCustomTitle" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 outline-none smooth-transition" placeholder="Tuliskan keterangan...">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Tulis Nama Pengeluaran Lainnya</label>
+                <input type="text" id="expenseCustomTitle" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 outline-none smooth-transition" placeholder="Cth: Parkir / Bensin / dll...">
             </div>
 
             <div class="relative">
@@ -307,7 +310,7 @@
             <input type="hidden" id="editExpenseId">
 
             <div class="relative">
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Kategori Anggaran</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Kategori Amplop</label>
                 <div id="customEditCategoryDropdown" onclick="toggleCustomDropdown('editCategoryDropdownMenu', 'editCategoryDropdownArrow', event)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
                     <span id="selectedEditCategoryText" class="font-medium text-slate-800 dark:text-slate-200">Pilih Kategori</span>
                     <svg id="editCategoryDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
@@ -317,7 +320,7 @@
             </div>
 
             <div class="relative">
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Keterangan / Rincian</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 uppercase">Rincian Pengeluaran</label>
                 <div id="customEditSubCategoryDropdown" onclick="toggleCustomDropdown('editSubCategoryDropdownMenu', 'editSubCategoryDropdownArrow', event)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
                     <span id="selectedEditSubCategoryText" class="font-medium text-slate-800 dark:text-slate-200">Pilih Rincian</span>
                     <svg id="editSubCategoryDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
@@ -551,6 +554,9 @@
             htmlEl.classList.toggle('dark');
             const isDark = htmlEl.classList.contains('dark');
             localStorage.setItem('mtracker_dark', isDark ? 'true' : 'false');
+            if (currentTabIndex === 1) {
+                renderMonthlyPieChart();
+            }
         }
 
         if (localStorage.getItem('mtracker_dark') === 'true') {
@@ -865,6 +871,9 @@
                 });
 
                 renderApp();
+                if (currentTabIndex === 1) {
+                    renderMonthlyPieChart();
+                }
             } catch (e) {
                 console.error("Gagal memuat data aplikasi:", e);
             }
@@ -903,8 +912,17 @@
                 }
 
                 let barColor = 'bg-emerald-500';
-                if (percentage > 75) barColor = 'bg-orange-500';
-                if (spent > allocated) barColor = 'bg-rose-500';
+                let textColor = 'text-emerald-600 dark:text-emerald-400';
+                if (percentage >= 90 || remaining <= 0) {
+                    barColor = 'bg-rose-600';
+                    textColor = 'text-rose-600 dark:text-rose-400';
+                } else if (percentage >= 70) {
+                    barColor = 'bg-orange-500';
+                    textColor = 'text-orange-500 dark:text-orange-400';
+                } else if (percentage >= 50) {
+                    barColor = 'bg-amber-500';
+                    textColor = 'text-amber-600 dark:text-amber-400';
+                }
 
                 const card = document.createElement('div');
                 card.className = "bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-3xl p-4 shadow-md shadow-slate-200/50 dark:shadow-none hover:shadow-lg smooth-transition space-y-2.5";
@@ -919,7 +937,7 @@
                         </div>
                         <div class="text-right">
                             <p class="text-[10px] md:text-xs text-slate-400 uppercase font-bold">Sisa</p>
-                            <p class="text-sm md:text-base font-extrabold ${remaining < 0 ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'}">${formatIDR(remaining)}</p>
+                            <p class="text-sm md:text-base font-extrabold ${textColor}">${formatIDR(remaining)}</p>
                         </div>
                     </div>
                     <div class="space-y-1">
@@ -1040,14 +1058,16 @@
             document.getElementById('cashlessRemaining').innerText = formatIDR(cashlessAllocated - cashlessSpent);
         }
 
-        // --- RENDER PIE CHART (DIAGRAM LINGKARAN & LEGENDA TERTATA RAPI) ---
+        // --- RENDER 3D ISOMETRIC EXPLODED PIE CHART (COMPACT & SIDE-BY-SIDE) ---
         function renderMonthlyPieChart() {
             const canvas = document.getElementById('monthlyPieChart');
             const legendContainer = document.getElementById('pieChartLegend');
             const pieChartTitleEl = document.getElementById('pieChartTitle');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const W = canvas.width;
+            const H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
 
             const currentKey = getCurrentMonthKey();
             const [curYear, curMonthNum] = currentKey.split('-');
@@ -1063,7 +1083,7 @@
             const validSubCategories = new Set();
             categories.forEach(cat => {
                 cat.subCategories.forEach(sub => {
-                    validSubCategories.add(sub.name.toLowerCase());
+                    validSubCategories.add(sub.name.toLowerCase().trim());
                 });
             });
 
@@ -1072,83 +1092,175 @@
 
             monthExpenses.forEach(e => {
                 let actName = e.title ? e.title.trim() : 'Lainnya';
-                const isStandardSub = Array.from(validSubCategories).some(sub => sub.toLowerCase() === actName.toLowerCase());
-                
-                if (!isStandardSub && actName !== 'Lainnya') {
-                    actName = 'Lainnya';
-                }
+                const isStandardSub = Array.from(validSubCategories).some(sub => sub === actName.toLowerCase());
+                const groupName = isStandardSub ? actName : 'Lainnya';
 
-                categories.forEach(cat => {
-                    cat.subCategories.forEach(sub => {
-                        if (sub.name.toLowerCase() === actName.toLowerCase()) {
-                            actName = sub.name;
-                        }
-                    });
-                });
-
-                if (!activityTotals[actName]) {
-                    activityTotals[actName] = 0;
+                if (!activityTotals[groupName]) {
+                    activityTotals[groupName] = 0;
                 }
-                activityTotals[actName] += e.amount;
+                activityTotals[groupName] += e.amount;
                 totalSpentMonth += e.amount;
             });
 
             const dataPoints = Object.entries(activityTotals)
                 .filter(([name, total]) => total > 0)
                 .map(([name, total]) => ({ name, total }))
-                .sort((a, b) => b.total - a.total);
+                .sort((a, b) => {
+                    if (a.name === 'Lainnya') return 1;
+                    if (b.name === 'Lainnya') return -1;
+                    return b.total - a.total;
+                });
 
             legendContainer.innerHTML = '';
 
+            const palette3D = [
+                { top: '#272a57', side: '#181a38' },
+                { top: '#244b7a', side: '#163152' },
+                { top: '#25739b', side: '#174d69' },
+                { top: '#26c6da', side: '#1893a3' },
+                { top: '#3b82f6', side: '#1d4ed8' },
+                { top: '#0ea5e9', side: '#0369a1' },
+                { top: '#475569', side: '#334155' }
+            ];
+
+            const cx = W / 2;
+            const cy = H / 2 - 10;
+            const rx = 195;         // Radius horizontal lebih kecil (compact)
+            const ry = 100;          // Radius vertikal isometrik
+            const depth = 28;       // Ketebalan 3D
+            const explodeDist = 7;  // Jarak pisah antar potongan
+
             if (dataPoints.length === 0 || totalSpentMonth === 0) {
+                const isDark = document.documentElement.classList.contains('dark');
+                const emptyTop = isDark ? '#334155' : '#e2e8f0';
+                const emptySide = isDark ? '#1e293b' : '#cbd5e1';
+
                 ctx.beginPath();
-                ctx.arc(90, 90, 75, 0, 2 * Math.PI);
-                ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#334155' : '#e2e8f0';
+                ctx.ellipse(cx, cy + depth, rx, ry, 0, 0, Math.PI * 2);
+                ctx.fillStyle = emptySide;
                 ctx.fill();
-                legendContainer.innerHTML = '<p class="text-slate-400 text-xs italic text-left py-4">Belum ada pengeluaran bulan ini untuk ditampilkan pada grafik.</p>';
+
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+                ctx.fillStyle = emptyTop;
+                ctx.fill();
+
+                legendContainer.innerHTML = '<p class="text-slate-400 text-xs italic text-left py-2">Belum ada pengeluaran bulan ini.</p>';
                 return;
             }
 
-            const colors = ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#64748b'];
-            let startAngle = 0;
+            let currentAngle = Math.PI * 0.65;
+            const slices = dataPoints.map((dp, idx) => {
+                const sliceAngle = (dp.total / totalSpentMonth) * Math.PI * 2;
+                const startAngle = currentAngle;
+                const endAngle = currentAngle + sliceAngle;
+                const midAngle = startAngle + sliceAngle / 2;
+                currentAngle = endAngle;
 
-            dataPoints.forEach((dp, idx) => {
-                const sliceAngle = (dp.total / totalSpentMonth) * 2 * Math.PI;
-                const color = colors[idx % colors.length];
+                const colorPair = dp.name === 'Lainnya'
+                    ? palette3D[palette3D.length - 1]
+                    : palette3D[idx % (palette3D.length - 1)];
+
+                const gap = dataPoints.length > 1 ? explodeDist : 0;
+                const ox = cx + Math.cos(midAngle) * gap;
+                const oy = cy + Math.sin(midAngle) * (gap * (ry / rx));
+
+                return {
+                    ...dp,
+                    startAngle,
+                    endAngle,
+                    midAngle,
+                    ox,
+                    oy,
+                    topColor: colorPair.top,
+                    sideColor: colorPair.side,
+                    percentage: Math.round((dp.total / totalSpentMonth) * 100)
+                };
+            });
+
+            const renderOrder = [...slices].sort((a, b) => Math.sin(a.midAngle) - Math.sin(b.midAngle));
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + depth + 6, rx + 4, ry + 3, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.1)';
+            ctx.filter = 'blur(6px)';
+            ctx.fill();
+            ctx.restore();
+
+            function draw3DSlice(s) {
+                const { ox, oy, startAngle, endAngle, topColor, sideColor } = s;
+                const x1 = ox + Math.cos(startAngle) * rx;
+                const y1 = oy + Math.sin(startAngle) * ry;
+                const x2 = ox + Math.cos(endAngle) * rx;
+                const y2 = oy + Math.sin(endAngle) * ry;
 
                 ctx.beginPath();
-                ctx.moveTo(90, 90);
-                ctx.arc(90, 90, 80, startAngle, startAngle + sliceAngle);
+                ctx.moveTo(ox, oy);
+                ctx.lineTo(x1, y1);
+                ctx.lineTo(x1, y1 + depth);
+                ctx.lineTo(ox, oy + depth);
                 ctx.closePath();
-                ctx.fillStyle = color;
+                ctx.fillStyle = sideColor;
                 ctx.fill();
 
-                const percentage = Math.round((dp.total / totalSpentMonth) * 100);
-                if (percentage >= 4) {
-                    const middleAngle = startAngle + (sliceAngle / 2);
-                    const textRadius = 50;
-                    const textX = 90 + Math.cos(middleAngle) * textRadius;
-                    const textY = 90 + Math.sin(middleAngle) * textRadius;
+                ctx.beginPath();
+                ctx.moveTo(ox, oy);
+                ctx.lineTo(x2, y2);
+                ctx.lineTo(x2, y2 + depth);
+                ctx.lineTo(ox, oy + depth);
+                ctx.closePath();
+                ctx.fillStyle = sideColor;
+                ctx.fill();
 
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 11px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(`${percentage}%`, textX, textY);
-                }
+                ctx.beginPath();
+                ctx.ellipse(ox, oy, rx, ry, 0, startAngle, endAngle);
+                ctx.lineTo(x2, y2 + depth);
+                ctx.ellipse(ox, oy + depth, rx, ry, 0, endAngle, startAngle, true);
+                ctx.closePath();
+                ctx.fillStyle = sideColor;
+                ctx.fill();
 
-                startAngle += sliceAngle;
+                ctx.beginPath();
+                ctx.moveTo(ox, oy);
+                ctx.ellipse(ox, oy, rx, ry, 0, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = topColor;
+                ctx.fill();
+            }
 
+            renderOrder.forEach(s => draw3DSlice(s));
+
+            slices.forEach(s => {
+                if (s.percentage < 4) return;
+                const labelR = 0.62;
+                const lx = s.ox + Math.cos(s.midAngle) * (rx * labelR);
+                const ly = s.oy + Math.sin(s.midAngle) * (ry * labelR);
+
+                ctx.save();
+                ctx.translate(lx, ly);
+                const skewAngle = Math.cos(s.midAngle) * 0.18;
+                ctx.transform(1, skewAngle, -skewAngle * 0.6, 0.85, 0, 0);
+
+                ctx.font = '600 16px system-ui, -apple-system, sans-serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`${s.percentage}%`, 0, 0);
+                ctx.restore();
+            });
+
+            slices.forEach(s => {
                 const legItem = document.createElement('div');
-                legItem.className = "flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-700/50 px-3 py-2 rounded-2xl text-left border border-slate-100 dark:border-slate-700/50";
+                legItem.className = "flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-700/50 px-3 py-1.5 rounded-2xl text-left border border-slate-100 dark:border-slate-700/50";
                 legItem.innerHTML = `
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-3 h-3 rounded-full flex-shrink-0 shadow-sm" style="background-color: ${color}"></span>
-                        <span class="font-semibold text-slate-700 dark:text-slate-200 truncate">${dp.name}</span>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-3 h-3 rounded-[3px] flex-shrink-0 shadow-sm" style="background-color: ${s.topColor}"></span>
+                        <span class="font-semibold text-slate-700 dark:text-slate-200 truncate">${s.name}</span>
                     </div>
                     <div class="text-right flex-shrink-0">
-                        <span class="font-bold text-slate-800 dark:text-slate-100">${formatIDR(dp.total)}</span>
-                        <span class="text-slate-400 dark:text-slate-400 text-[10px] ml-1 font-medium">(${percentage}%)</span>
+                        <span class="font-bold text-slate-800 dark:text-slate-100">${formatIDR(s.total)}</span>
+                        <span class="text-slate-400 dark:text-slate-400 text-[10px] ml-1 font-medium">(${s.percentage}%)</span>
                     </div>
                 `;
                 legendContainer.appendChild(legItem);
@@ -1157,115 +1269,14 @@
 
         window.exportReportsPNG = function() {
             triggerHaptic();
-            const currentKey = getCurrentMonthKey();
-            const [curYear, curMonthNum] = currentKey.split('-');
-            const monthObj = monthsData.find(m => m.val === curMonthNum);
-            const monthNameStr = monthObj ? monthObj.name : curMonthNum;
-
-            const exportCanvas = document.createElement('canvas');
-            exportCanvas.width = 800;
-            exportCanvas.height = 1200;
-            const ctx = exportCanvas.getContext('2d');
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, 800, 1200);
-
-            const grad = ctx.createLinearGradient(0, 0, 800, 180);
-            grad.addColorStop(0, '#1d4ed8');
-            grad.addColorStop(1, '#312e81');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 800, 180);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 32px sans-serif';
-            ctx.fillText('Laporan Ringkasan MTracker', 50, 70);
-            ctx.font = '18px sans-serif';
-            ctx.fillStyle = '#bfdbfe';
-            ctx.fillText(`Periode: ${monthNameStr} ${curYear}`, 50, 110);
-            ctx.fillText(`Diekspor pada: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, 50, 140);
-
-            const monthExpenses = expenses.filter(e => e.monthKey === currentKey);
-            const totalSpentMonth = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
-            const totalAllocatedAll = categories.reduce((sum, cat) => sum + cat.subCategories.reduce((s, sub) => s + sub.allocatedAmount, 0), 0);
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.strokeStyle = '#e2e8f0';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.roundRect(50, 210, 700, 100, 16);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#64748b';
-            ctx.font = 'bold 14px sans-serif';
-            ctx.fillText('TOTAL ANGGARAN', 80, 245);
-            ctx.fillText('TOTAL PENGELUARAN', 330, 245);
-            ctx.fillText('SISA ANGGARAN', 580, 245);
-
-            ctx.fillStyle = '#1e293b';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('Rp ' + totalAllocatedAll.toLocaleString('id-ID'), 80, 275);
-            ctx.fillStyle = '#ea580c';
-            ctx.fillText('Rp ' + totalSpentMonth.toLocaleString('id-ID'), 330, 275);
-            ctx.fillStyle = '#10b981';
-            ctx.fillText('Rp ' + (totalAllocatedAll - totalSpentMonth).toLocaleString('id-ID'), 580, 275);
-
-            ctx.fillStyle = '#1e293b';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('Rincian Aktivitas Pengeluaran', 50, 355);
-
-            ctx.fillStyle = '#64748b';
-            ctx.font = '12px sans-serif';
-            ctx.fillText('Daftar seluruh transaksi dan aktivitas yang tercatat pada periode ini.', 50, 380);
-
-            ctx.fillStyle = '#f1f5f9';
-            ctx.fillRect(50, 410, 700, 40);
-            ctx.fillStyle = '#475569';
-            ctx.font = 'bold 14px sans-serif';
-            ctx.fillText('Aktivitas / Rincian', 70, 435);
-            ctx.fillText('Kategori', 370, 435);
-            ctx.fillText('Metode', 520, 435);
-            ctx.fillText('Nominal', 630, 435);
-
-            let startY = 475;
-            ctx.font = '14px sans-serif';
-            if (monthExpenses.length === 0) {
-                ctx.fillStyle = '#94a3b8';
-                ctx.fillText('Belum ada pengeluaran tercatat pada periode ini.', 70, startY + 20);
-            } else {
-                monthExpenses.forEach((e, idx) => {
-                    if (idx < 14) {
-                        const catObj = categories.find(c => c.id === e.categoryId);
-                        const catName = catObj ? catObj.name : 'Lainnya';
-                        
-                        ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
-                        ctx.fillRect(50, startY - 5, 700, 35);
-
-                        ctx.fillStyle = '#1e293b';
-                        ctx.fillText(e.title, 70, startY + 16);
-                        ctx.fillStyle = '#64748b';
-                        ctx.fillText(catName, 370, startY + 16);
-                        ctx.fillText(e.paymentMethod, 520, startY + 16);
-                        ctx.fillStyle = '#ea580c';
-                        ctx.font = 'bold 14px sans-serif';
-                        ctx.fillText('Rp ' + e.amount.toLocaleString('id-ID'), 630, startY + 16);
-                        ctx.font = '14px sans-serif';
-
-                        startY += 35;
-                    }
-                });
+            renderMonthlyPieChart();
+            const canvas = document.getElementById('monthlyPieChart');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = `Laporan-Pengeluaran-${getCurrentMonthKey()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
             }
-
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = '12px sans-serif';
-            ctx.fillText('MTracker App - Dikelola oleh Jembar Muhammad Firdiana', 50, 1150);
-
-            const link = document.createElement('a');
-            link.download = `mtracker_laporan_${monthNameStr}_${curYear}.png`;
-            link.href = exportCanvas.toDataURL('image/png');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
         }
 
         window.openAddSavingsModal = function() {
