@@ -34,23 +34,23 @@
     <div class="w-full max-w-md md:max-w-4xl lg:max-w-5xl bg-slate-50 shadow-2xl flex flex-col min-h-screen relative overflow-hidden md:my-6 md:rounded-[36px] md:border md:border-slate-200">
         
         <!-- HEADER DENGAN SUDUT MELENGKUNG DI BAGIAN BAWAH -->
-        <header class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white p-6 pb-12 rounded-b-[36px] md:rounded-b-[48px] shadow-lg relative z-20">
+        <header class="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white p-6 pb-5 rounded-b-[36px] md:rounded-b-[48px] shadow-lg relative z-20">
             <div class="max-w-4xl mx-auto space-y-4">
                 <!-- Judul & Subheader -->
                 <div>
-                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Dashboard MTracker</h1>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">MTracker: Personal Money Tracker</h1>
                     <p class="text-xs md:text-sm text-blue-100 opacity-80 mt-0.5" id="headerSubtitle">Periode Berjalan</p>
                 </div>
                 <!-- Navigasi Tab (Di bawah Judul & Subheader) -->
-                <div class="inline-flex bg-black/15 p-1 rounded-2xl backdrop-blur-md border border-white/20">
-                    <button onclick="switchTab('home')" id="tabHomeBtn" class="px-4 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition">Utama</button>
-                    <button onclick="switchTab('reports')" id="tabReportsBtn" class="px-4 py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition">Laporan</button>
+                <div class="flex w-full bg-black/15 p-1 rounded-2xl backdrop-blur-md border border-white/20">
+                    <button onclick="switchTab('home')" id="tabHomeBtn" class="flex-1 text-center py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition">Utama</button>
+                    <button onclick="switchTab('reports')" id="tabReportsBtn" class="flex-1 text-center py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition">Laporan</button>
                 </div>
             </div>
         </header>
 
         <!-- KONTEN UTAMA -->
-        <main class="flex-1 px-5 md:px-8 mt-6 pb-32 overflow-y-auto space-y-4 md:space-y-6 z-10 max-w-4xl mx-auto w-full">
+        <main class="flex-1 px-5 md:px-8 mt-4 pb-32 overflow-y-auto space-y-4 md:space-y-6 z-10 max-w-4xl mx-auto w-full">
             
             <!-- VIEW 1: HALAMAN UTAMA -->
             <div id="homeView" class="space-y-4 md:space-y-6">
@@ -659,19 +659,22 @@
             const tabReportsBtn = document.getElementById('tabReportsBtn');
             const fabContainer = document.getElementById('fabContainer');
 
-            tabHomeBtn.className = "px-4 py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
-            tabReportsBtn.className = "px-4 py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
+            // Reset kedua tombol ke gaya tidak aktif (tetap gunakan flex-1 text-center)
+            tabHomeBtn.className = "flex-1 text-center py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
+            tabReportsBtn.className = "flex-1 text-center py-1.5 text-xs md:text-sm font-semibold rounded-xl text-white hover:bg-white/10 smooth-transition";
 
             homeView.classList.add('hidden');
             reportsView.classList.add('hidden');
 
             if (tab === 'home') {
                 homeView.classList.remove('hidden');
-                tabHomeBtn.className = "px-4 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
+                // Gaya tombol aktif (tetap gunakan flex-1 text-center)
+                tabHomeBtn.className = "flex-1 text-center py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
                 fabContainer.classList.remove('hidden');
             } else if (tab === 'reports') {
                 reportsView.classList.remove('hidden');
-                tabReportsBtn.className = "px-4 py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
+                // Gaya tombol aktif (tetap gunakan flex-1 text-center)
+                tabReportsBtn.className = "flex-1 text-center py-1.5 text-xs md:text-sm font-semibold rounded-xl bg-white text-blue-700 shadow-sm smooth-transition";
                 fabContainer.classList.add('hidden');
                 loadReports();
             }
