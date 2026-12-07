@@ -21,6 +21,12 @@
             justify-content: center;
             cursor: pointer;
         }
+        /* Custom Dropdown Animation */
+        @keyframes dropdownSlide {
+            from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .dropdown-anim { animation: dropdownSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased flex justify-center min-h-screen">
@@ -61,7 +67,7 @@
                             + Tambah
                         </button>
                         <button onclick="openSpendSavingsModal()" class="flex-1 sm:flex-none bg-teal-800/60 hover:bg-teal-800 text-white font-semibold px-3.5 py-2 rounded-xl text-xs border border-teal-500/40 shadow-md smooth-transition flex justify-center items-center gap-1">
-                            - Ambil
+                            - Ambil & Bayar
                         </button>
                     </div>
                 </section>
@@ -156,7 +162,7 @@
         </footer>
     </div>
 
-    <!-- MODAL TAMBAH PENGELUARAN BULANAN (DENGAN DUA TOMBOL: CATAT & BAYAR) -->
+    <!-- MODAL TAMBAH PENGELUARAN BULANAN (DENGAN CUSTOM MODERN DROPDOWNS) -->
     <div id="expenseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden justify-center items-end md:items-center p-0 md:p-4 z-50 smooth-transition">
         <div class="bg-white w-full max-w-md rounded-t-[32px] md:rounded-3xl p-6 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b pb-3">
@@ -164,19 +170,50 @@
                 <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl p-1">&times;</button>
             </div>
             
-            <div>
+            <!-- CUSTOM DROPDOWN: KATEGORI ANGGARAN -->
+            <div class="relative">
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Kategori Anggaran</label>
-                <select id="expenseCategory" onchange="updateSubCategoryDropdown()" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none smooth-transition"></select>
+                <div id="customCategoryDropdown" onclick="toggleCustomDropdown('categoryDropdownMenu', 'categoryDropdownArrow', event)" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
+                    <span id="selectedCategoryText" class="font-medium text-slate-800">Pilih Kategori</span>
+                    <svg id="categoryDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div id="categoryDropdownMenu" class="hidden absolute left-0 right-0 mt-2 bg-white border border-slate-100 rounded-2xl shadow-2xl p-1.5 z-40 dropdown-anim space-y-1 max-h-48 overflow-y-auto"></div>
+                <input type="hidden" id="expenseCategoryVal">
             </div>
 
-            <div>
+            <!-- CUSTOM DROPDOWN: KETERANGAN / RINCIAN -->
+            <div class="relative">
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Keterangan / Rincian</label>
-                <select id="expenseSubCategory" onchange="checkCustomSubCategory()" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none smooth-transition"></select>
+                <div id="customSubCategoryDropdown" onclick="toggleCustomDropdown('subCategoryDropdownMenu', 'subCategoryDropdownArrow', event)" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
+                    <span id="selectedSubCategoryText" class="font-medium text-slate-800">Pilih Rincian</span>
+                    <svg id="subCategoryDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div id="subCategoryDropdownMenu" class="hidden absolute left-0 right-0 mt-2 bg-white border border-slate-100 rounded-2xl shadow-2xl p-1.5 z-40 dropdown-anim space-y-1 max-h-48 overflow-y-auto"></div>
+                <input type="hidden" id="expenseSubCategoryVal">
             </div>
 
             <div id="customTitleContainer" class="hidden">
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Keterangan Lainnya</label>
                 <input type="text" id="expenseCustomTitle" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none smooth-transition" placeholder="Tuliskan keterangan...">
+            </div>
+
+            <!-- CUSTOM DROPDOWN: METODE PEMBAYARAN -->
+            <div class="relative">
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Metode Pembayaran</label>
+                <div id="customPaymentDropdown" onclick="toggleCustomDropdown('paymentDropdownMenu', 'paymentDropdownArrow', event)" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
+                    <span id="selectedPaymentText" class="font-medium text-slate-800">💰 Cash (Tunai)</span>
+                    <svg id="paymentDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                
+                <div id="paymentDropdownMenu" class="hidden absolute left-0 right-0 mt-2 bg-white border border-slate-100 rounded-2xl shadow-2xl p-1.5 z-40 dropdown-anim space-y-1">
+                    <div onclick="selectPaymentMethod('Cash', '💰 Cash (Tunai)')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer flex items-center justify-between smooth-transition">
+                        <span>💰 Cash (Tunai)</span>
+                    </div>
+                    <div onclick="selectPaymentMethod('TF', '💳 Cashless (GoPay / Transfer)')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer flex items-center justify-between smooth-transition">
+                        <span>💳 Cashless (GoPay / Transfer)</span>
+                    </div>
+                </div>
+                <input type="hidden" id="expensePaymentMethod" value="Cash">
             </div>
 
             <div>
@@ -196,7 +233,7 @@
         </div>
     </div>
 
-    <!-- MODAL EDIT PENGELUARAN BULANAN -->
+    <!-- MODAL EDIT PENGELUARAN BULANAN (DENGAN CUSTOM DROPDOWNS) -->
     <div id="editExpenseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden justify-center items-end md:items-center p-0 md:p-4 z-50 smooth-transition">
         <div class="bg-white w-full max-w-md rounded-t-[32px] md:rounded-3xl p-6 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b pb-3">
@@ -206,14 +243,26 @@
             
             <input type="hidden" id="editExpenseId">
 
-            <div>
+            <!-- CUSTOM DROPDOWN: EDIT KATEGORI -->
+            <div class="relative">
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Kategori Anggaran</label>
-                <select id="editExpenseCategory" onchange="updateEditSubCategoryDropdown()" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none smooth-transition"></select>
+                <div id="customEditCategoryDropdown" onclick="toggleCustomDropdown('editCategoryDropdownMenu', 'editCategoryDropdownArrow', event)" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
+                    <span id="selectedEditCategoryText" class="font-medium text-slate-800">Pilih Kategori</span>
+                    <svg id="editCategoryDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div id="editCategoryDropdownMenu" class="hidden absolute left-0 right-0 mt-2 bg-white border border-slate-100 rounded-2xl shadow-2xl p-1.5 z-40 dropdown-anim space-y-1 max-h-48 overflow-y-auto"></div>
+                <input type="hidden" id="editExpenseCategoryVal">
             </div>
 
-            <div>
+            <!-- CUSTOM DROPDOWN: EDIT RINCIAN -->
+            <div class="relative">
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Keterangan / Rincian</label>
-                <select id="editExpenseSubCategory" onchange="checkEditCustomSubCategory()" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none smooth-transition"></select>
+                <div id="customEditSubCategoryDropdown" onclick="toggleCustomDropdown('editSubCategoryDropdownMenu', 'editSubCategoryDropdownArrow', event)" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm flex justify-between items-center cursor-pointer select-none shadow-sm hover:border-slate-300 smooth-transition">
+                    <span id="selectedEditSubCategoryText" class="font-medium text-slate-800">Pilih Rincian</span>
+                    <svg id="editSubCategoryDropdownArrow" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 smooth-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div id="editSubCategoryDropdownMenu" class="hidden absolute left-0 right-0 mt-2 bg-white border border-slate-100 rounded-2xl shadow-2xl p-1.5 z-40 dropdown-anim space-y-1 max-h-48 overflow-y-auto"></div>
+                <input type="hidden" id="editExpenseSubCategoryVal">
             </div>
 
             <div id="editCustomTitleContainer" class="hidden">
@@ -256,27 +305,32 @@
         </div>
     </div>
 
-    <!-- MODAL PENGAMBILAN / PENGELUARAN TABUNGAN -->
+    <!-- MODAL AMBIL & BAYAR DARI TABUNGAN -->
     <div id="spendSavingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden justify-center items-center p-4 z-50">
         <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b pb-3">
-                <h2 class="text-base font-bold text-slate-800">Ambil / Pakai Tabungan</h2>
+                <h2 class="text-base font-bold text-slate-800">Ambil & Bayar dari Tabungan</h2>
                 <button onclick="closeSpendSavingsModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl p-1">&times;</button>
             </div>
             
             <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Keperluan / Keterangan</label>
-                <input type="text" id="spendSavingsTitle" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-rose-500 outline-none" placeholder="Cth: Beli Barang / Darurat">
+                <input type="text" id="spendSavingsTitle" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Cth: Beli Barang / Darurat">
             </div>
 
             <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Nominal (Rp)</label>
-                <input type="number" id="spendSavingsAmount" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-rose-500 outline-none" placeholder="0">
+                <input type="number" id="spendSavingsAmount" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-sm focus:ring-2 focus:ring-teal-500 outline-none" placeholder="0">
             </div>
 
-            <button onclick="saveSpendSavings()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-3.5 rounded-2xl shadow-lg shadow-rose-600/25 smooth-transition">
-                Catat Pengambilan Tabungan
-            </button>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <button onclick="saveSpendSavingsOnly()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3.5 rounded-2xl text-xs shadow-sm smooth-transition flex justify-center items-center gap-1.5">
+                    📝 Hanya Catat
+                </button>
+                <button onclick="saveSpendAndPaySavings()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3.5 rounded-2xl text-xs shadow-lg shadow-teal-600/25 smooth-transition flex justify-center items-center gap-1.5">
+                    💳 Bayar & Catat
+                </button>
+            </div>
         </div>
     </div>
 
@@ -424,6 +478,71 @@
             return input.replace(/[^a-zA-Z0-9\s.,()\-\/]/g, '').trim();
         }
 
+        // --- UNIVERSAL CUSTOM DROPDOWN INTERACTION LOGIC ---
+        window.toggleCustomDropdown = function(menuId, arrowId, event) {
+            event.stopPropagation();
+            // Tutup semua dropdown lain terlebih dahulu
+            closeAllDropdowns(menuId);
+
+            const menu = document.getElementById(menuId);
+            const arrow = document.getElementById(arrowId);
+            if(menu) menu.classList.toggle('hidden');
+            if(arrow) arrow.classList.toggle('rotate-180');
+        }
+
+        function closeAllDropdowns(exceptMenuId = '') {
+            const dropdowns = ['paymentDropdownMenu', 'categoryDropdownMenu', 'subCategoryDropdownMenu', 'editCategoryDropdownMenu', 'editSubCategoryDropdownMenu'];
+            const arrows = ['paymentDropdownArrow', 'categoryDropdownArrow', 'subCategoryDropdownArrow', 'editCategoryDropdownArrow', 'editSubCategoryDropdownArrow'];
+            
+            dropdowns.forEach((mId, idx) => {
+                if (mId !== exceptMenuId) {
+                    const el = document.getElementById(mId);
+                    if (el) el.classList.add('hidden');
+                    const arr = document.getElementById(arrows[idx]);
+                    if (arr) arr.classList.remove('rotate-180');
+                }
+            });
+        }
+
+        window.selectPaymentMethod = function(val, label) {
+            document.getElementById('expensePaymentMethod').value = val;
+            document.getElementById('selectedPaymentText').innerText = label;
+            closeAllDropdowns();
+        }
+
+        window.selectExpenseCategory = function(catId, catName, method) {
+            document.getElementById('expenseCategoryVal').value = catId;
+            document.getElementById('selectedCategoryText').innerText = `${catName} [${method}]`;
+            closeAllDropdowns();
+            updateSubCategoryDropdownMenu(catId);
+        }
+
+        window.selectExpenseSubCategory = function(subName) {
+            document.getElementById('expenseSubCategoryVal').value = subName;
+            document.getElementById('selectedSubCategoryText').innerText = subName;
+            closeAllDropdowns();
+            checkCustomSubCategory();
+        }
+
+        window.selectEditCategory = function(catId, catName, method) {
+            document.getElementById('editExpenseCategoryVal').value = catId;
+            document.getElementById('selectedEditCategoryText').innerText = `${catName} [${method}]`;
+            closeAllDropdowns();
+            updateEditSubCategoryDropdownMenu(catId);
+        }
+
+        window.selectEditSubCategory = function(subName) {
+            document.getElementById('editExpenseSubCategoryVal').value = subName;
+            document.getElementById('selectedEditSubCategoryText').innerText = subName;
+            closeAllDropdowns();
+            checkEditCustomSubCategory();
+        }
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', () => {
+            closeAllDropdowns();
+        });
+
         function initWheelPickers() {
             const monthWheel = document.getElementById('monthWheel');
             const yearWheel = document.getElementById('yearWheel');
@@ -565,11 +684,15 @@
                 expenses = [];
                 expSnap.forEach((docSnap) => {
                     const data = docSnap.data();
+                    const catObj = categories.find(c => c.id === data.categoryId);
+                    const defaultMethod = catObj ? catObj.paymentMethod : 'Cash';
+
                     expenses.push({
                         id: docSnap.id,
                         categoryId: data.categoryId,
                         title: data.title,
                         amount: data.amount,
+                        paymentMethod: data.paymentMethod || defaultMethod,
                         monthKey: data.monthKey,
                         date: data.date ? data.date.toDate() : new Date()
                     });
@@ -621,10 +744,8 @@
 
                 if (cat.paymentMethod === 'Cash') {
                     cashAllocated += allocated;
-                    cashSpent += spent;
                 } else {
                     cashlessAllocated += allocated;
-                    cashlessSpent += spent;
                 }
 
                 const card = document.createElement('div');
@@ -645,13 +766,19 @@
                 listEl.appendChild(card);
             });
 
-            // Hitung Saldo Tabungan
+            expenses.filter(e => e.monthKey === currentKey).forEach(e => {
+                if (e.paymentMethod === 'Cash') {
+                    cashSpent += e.amount;
+                } else {
+                    cashlessSpent += e.amount;
+                }
+            });
+
             const totalIn = savingsTransactions.filter(t => t.type === 'in').reduce((sum, t) => sum + t.amount, 0);
             const totalOut = savingsTransactions.filter(t => t.type === 'out').reduce((sum, t) => sum + t.amount, 0);
             const netSavings = totalIn - totalOut;
             document.getElementById('totalSavingsBalance').innerText = formatIDR(netSavings);
 
-            // --- GABUNGKAN PENGELUARAN BULANAN & TRANSAKSI TABUNGAN BULAN INI ---
             const currentMonthExpenses = expenses.filter(e => e.monthKey === currentKey).map(e => ({
                 ...e,
                 isSavings: false
@@ -706,19 +833,18 @@
                     } else {
                         const catObj = categories.find(c => c.id === item.categoryId);
                         const catName = catObj ? catObj.name : 'Lainnya';
+                        const payBadge = item.paymentMethod === 'Cash' ? '💰 Cash' : '💳 Cashless';
                         itemCard.innerHTML = `
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center gap-2">
                                     <span class="font-bold text-slate-800 text-xs md:text-sm truncate">${item.title}</span>
                                     <span class="text-[9px] md:text-xs bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded-md flex-shrink-0">${catName}</span>
+                                    <span class="text-[9px] md:text-xs bg-blue-50 text-blue-600 font-semibold px-2 py-0.5 rounded-md flex-shrink-0">${payBadge}</span>
                                 </div>
                                 <p class="text-[10px] md:text-xs text-slate-400 mt-0.5">${new Date(item.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
                             </div>
                             <div class="flex items-center gap-2 flex-shrink-0">
                                 <p class="text-xs md:text-sm font-extrabold text-orange-500">-${formatIDR(item.amount)}</p>
-                                <button onclick="openEditModal('${item.id}')" class="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-400 hover:text-blue-600 rounded-xl smooth-transition" title="Edit">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
-                                </button>
                                 <button onclick="promptDeleteExpense('${item.id}', '${item.title}')" class="p-1.5 bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded-xl smooth-transition" title="Hapus">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                                 </button>
@@ -739,7 +865,7 @@
             document.getElementById('cashlessRemaining').innerText = formatIDR(cashlessAllocated - cashlessSpent);
         }
 
-        // --- AKSI TABUNGAN (TAMBAH & AMBIL) ---
+        // --- AKSI TABUNGAN ---
         window.openAddSavingsModal = function() {
             document.getElementById('addSavingsModal').classList.remove('hidden');
             document.getElementById('addSavingsModal').classList.add('flex');
@@ -782,7 +908,20 @@
             document.getElementById('spendSavingsTitle').value = '';
             document.getElementById('spendSavingsAmount').value = '';
         }
-        window.saveSpendSavings = async function() {
+
+        window.saveSpendSavingsOnly = async function() {
+            await processAndSaveSavingsOut(false);
+        }
+
+        window.saveSpendAndPaySavings = async function() {
+            const confirmPay = confirm("Lanjutkan membuka aplikasi GoPay untuk pembayaran bersumber dari tabungan?");
+            if (confirmPay) {
+                window.location.href = "gopay://";
+            }
+            await processAndSaveSavingsOut(true);
+        }
+
+        async function processAndSaveSavingsOut(isPaymentAction) {
             const title = sanitizeInput(document.getElementById('spendSavingsTitle').value);
             const amount = parseFloat(document.getElementById('spendSavingsAmount').value);
 
@@ -815,48 +954,54 @@
             }
         }
 
-        // --- MANAJEMEN DROPDOWN & INPUT BULANAN ---
+        // --- MANAJEMEN MODAL & CUSTOM DROPDOWN INPUT BULANAN ---
         window.openModal = function() {
-            const selectEl = document.getElementById('expenseCategory');
-            selectEl.innerHTML = '';
+            const menuEl = document.getElementById('categoryDropdownMenu');
+            menuEl.innerHTML = '';
             categories.forEach(cat => {
-                const opt = document.createElement('option');
-                opt.value = cat.id;
-                opt.text = `${cat.name} [${cat.paymentMethod}]`;
-                selectEl.appendChild(opt);
+                const item = document.createElement('div');
+                item.className = "px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer flex items-center justify-between smooth-transition";
+                item.innerHTML = `<span>${cat.name}</span><span class="text-[10px] text-slate-400 font-bold">${cat.paymentMethod}</span>`;
+                item.onclick = () => selectExpenseCategory(cat.id, cat.name, cat.paymentMethod);
+                menuEl.appendChild(item);
             });
-            updateSubCategoryDropdown();
+
+            if (categories.length > 0) {
+                selectExpenseCategory(categories[0].id, categories[0].name, categories[0].paymentMethod);
+            }
+
             document.getElementById('expenseModal').classList.remove('hidden');
             document.getElementById('expenseModal').classList.add('flex');
         }
 
-        window.updateSubCategoryDropdown = function() {
-            const catId = document.getElementById('expenseCategory').value;
-            const subSelectEl = document.getElementById('expenseSubCategory');
-            subSelectEl.innerHTML = '';
+        function updateSubCategoryDropdownMenu(catId) {
+            const menuEl = document.getElementById('subCategoryDropdownMenu');
+            menuEl.innerHTML = '';
 
             const catObj = categories.find(c => c.id === catId);
             if (catObj && catObj.subCategories) {
                 catObj.subCategories.forEach(sub => {
-                    const opt = document.createElement('option');
-                    opt.value = sub.name;
-                    opt.text = sub.name;
-                    subSelectEl.appendChild(opt);
+                    const item = document.createElement('div');
+                    item.className = "px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer flex items-center justify-between smooth-transition";
+                    item.innerHTML = `<span>${sub.name}</span>`;
+                    item.onclick = () => selectExpenseSubCategory(sub.name);
+                    menuEl.appendChild(item);
                 });
+
+                selectExpenseSubCategory(catObj.subCategories[0].name);
             }
 
-            const otherOpt = document.createElement('option');
-            otherOpt.value = "CUSTOM_OTHER";
-            otherOpt.text = "Lainnya (ketik manual)...";
-            subSelectEl.appendChild(otherOpt);
-
-            checkCustomSubCategory();
+            const otherItem = document.createElement('div');
+            otherItem.className = "px-4 py-2.5 rounded-xl text-sm font-medium text-blue-600 hover:bg-blue-50 cursor-pointer flex items-center justify-between smooth-transition";
+            otherItem.innerHTML = `<span>Lainnya (ketik manual)...</span>`;
+            otherItem.onclick = () => selectExpenseSubCategory("CUSTOM_OTHER");
+            menuEl.appendChild(otherItem);
         }
 
         window.checkCustomSubCategory = function() {
-            const subSelectVal = document.getElementById('expenseSubCategory').value;
+            const subVal = document.getElementById('expenseSubCategoryVal').value;
             const customContainer = document.getElementById('customTitleContainer');
-            if (subSelectVal === "CUSTOM_OTHER") {
+            if (subVal === "CUSTOM_OTHER") {
                 customContainer.classList.remove('hidden');
             } else {
                 customContainer.classList.add('hidden');
@@ -870,23 +1015,19 @@
             document.getElementById('expenseCustomTitle').value = '';
             document.getElementById('expenseAmount').value = '';
             document.getElementById('customTitleContainer').classList.add('hidden');
+            closeAllDropdowns();
         }
 
-        // --- HANYA CATAT (TIDAK REDIRECT) ---
         window.saveExpenseOnly = async function() {
             await processAndSaveExpense(false);
         }
 
-        // --- BAYAR & CATAT (MEMBUKA GOPAY JIKA METODE CASHLESS/TF) ---
         window.saveAndPayExpense = async function() {
-            const categoryId = document.getElementById('expenseCategory').value;
-            const catObj = categories.find(c => c.id === categoryId);
+            const paymentMethod = document.getElementById('expensePaymentMethod').value;
             
-            // Cek apakah kategori ini menggunakan metode cashless (TF)
-            if (catObj && catObj.paymentMethod === 'TF') {
-                const confirmPay = confirm("Kategori ini berbasis Cashless (TF). Lanjutkan membuka aplikasi GoPay untuk pembayaran?");
+            if (paymentMethod === 'TF') {
+                const confirmPay = confirm("Metode Cashless (GoPay/Transfer) dipilih. Lanjutkan membuka aplikasi GoPay untuk pembayaran?");
                 if (confirmPay) {
-                    // Memicu Deep Link GoPay
                     window.location.href = "gopay://";
                 }
             }
@@ -895,9 +1036,10 @@
         }
 
         async function processAndSaveExpense(isPaymentAction) {
-            const categoryId = document.getElementById('expenseCategory').value;
-            const subVal = document.getElementById('expenseSubCategory').value;
+            const categoryId = document.getElementById('expenseCategoryVal').value;
+            const subVal = document.getElementById('expenseSubCategoryVal').value;
             let rawTitle = subVal === "CUSTOM_OTHER" ? document.getElementById('expenseCustomTitle').value : subVal;
+            const paymentMethod = document.getElementById('expensePaymentMethod').value;
             
             const title = sanitizeInput(rawTitle);
             const amount = parseFloat(document.getElementById('expenseAmount').value);
@@ -908,6 +1050,7 @@
                     categoryId,
                     title,
                     amount,
+                    paymentMethod,
                     monthKey,
                     date: serverTimestamp()
                 };
@@ -929,62 +1072,67 @@
             const exp = expenses.find(e => e.id === id);
             if (!exp) return;
 
-            const selectEl = document.getElementById('editExpenseCategory');
-            selectEl.innerHTML = '';
+            const menuEl = document.getElementById('editCategoryDropdownMenu');
+            menuEl.innerHTML = '';
             categories.forEach(cat => {
-                const opt = document.createElement('option');
-                opt.value = cat.id;
-                opt.text = `${cat.name} [${cat.paymentMethod}]`;
-                if (cat.id === exp.categoryId) opt.selected = true;
-                selectEl.appendChild(opt);
+                const item = document.createElement('div');
+                item.className = "px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer flex items-center justify-between smooth-transition";
+                item.innerHTML = `<span>${cat.name}</span><span class="text-[10px] text-slate-400 font-bold">${cat.paymentMethod}</span>`;
+                item.onclick = () => selectEditCategory(cat.id, cat.name, cat.paymentMethod);
+                menuEl.appendChild(item);
             });
 
             document.getElementById('editExpenseId').value = exp.id;
-            updateEditSubCategoryDropdown(exp.title);
+            const currentCat = categories.find(c => c.id === exp.categoryId) || categories[0];
+            selectEditCategory(currentCat.id, currentCat.name, currentCat.paymentMethod);
+            
+            updateEditSubCategoryDropdownMenu(currentCat.id, exp.title);
             document.getElementById('editExpenseAmount').value = exp.amount;
 
             document.getElementById('editExpenseModal').classList.remove('hidden');
             document.getElementById('editExpenseModal').classList.add('flex');
         }
 
-        window.updateEditSubCategoryDropdown = function(selectedTitle = '') {
-            const catId = document.getElementById('editExpenseCategory').value;
-            const subSelectEl = document.getElementById('editExpenseSubCategory');
-            subSelectEl.innerHTML = '';
+        function updateEditSubCategoryDropdownMenu(catId, selectedTitle = '') {
+            const menuEl = document.getElementById('editSubCategoryDropdownMenu');
+            menuEl.innerHTML = '';
 
             const catObj = categories.find(c => c.id === catId);
             let matchFound = false;
 
             if (catObj && catObj.subCategories) {
                 catObj.subCategories.forEach(sub => {
-                    const opt = document.createElement('option');
-                    opt.value = sub.name;
-                    opt.text = sub.name;
+                    const item = document.createElement('div');
+                    item.className = "px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer flex items-center justify-between smooth-transition";
+                    item.innerHTML = `<span>${sub.name}</span>`;
+                    item.onclick = () => selectEditSubCategory(sub.name);
+                    menuEl.appendChild(item);
+
                     if (sub.name === selectedTitle) {
-                        opt.selected = true;
                         matchFound = true;
+                        selectEditSubCategory(sub.name);
                     }
-                    subSelectEl.appendChild(opt);
                 });
             }
 
-            const otherOpt = document.createElement('option');
-            otherOpt.value = "CUSTOM_OTHER";
-            otherOpt.text = "Lainnya (ketik manual)...";
-            subSelectEl.appendChild(otherOpt);
+            const otherItem = document.createElement('div');
+            otherItem.className = "px-4 py-2.5 rounded-xl text-sm font-medium text-blue-600 hover:bg-blue-50 cursor-pointer flex items-center justify-between smooth-transition";
+            otherItem.innerHTML = `<span>Lainnya (ketik manual)...</span>`;
+            otherItem.onclick = () => selectEditSubCategory("CUSTOM_OTHER");
+            menuEl.appendChild(otherItem);
 
             if (!matchFound && selectedTitle) {
-                otherOpt.selected = true;
+                selectEditSubCategory("CUSTOM_OTHER");
                 document.getElementById('editExpenseCustomTitle').value = selectedTitle;
+            } else if (!matchFound && catObj && catObj.subCategories.length > 0) {
+                selectEditSubCategory(catObj.subCategories[0].name);
             }
-
-            checkEditCustomSubCategory();
         }
 
         window.checkEditCustomSubCategory = function() {
-            const subSelectVal = document.getElementById('editExpenseSubCategory').value;
+            const subVal = document.getElementById('editExpenseSubCategoryVal').value;
             const customContainer = document.getElementById('editCustomTitleContainer');
-            if (subSelectVal === "CUSTOM_OTHER") {
+            if (subVal === "CUSTOM_OTHER") {
                 customContainer.classList.remove('hidden');
             } else {
                 customContainer.classList.add('hidden');
@@ -995,12 +1143,13 @@
         window.closeEditModal = function() {
             document.getElementById('editExpenseModal').classList.add('hidden');
             document.getElementById('editExpenseModal').classList.remove('flex');
+            closeAllDropdowns();
         }
 
         window.updateExpense = async function() {
             const id = document.getElementById('editExpenseId').value;
-            const categoryId = document.getElementById('editExpenseCategory').value;
-            const subVal = document.getElementById('editExpenseSubCategory').value;
+            const categoryId = document.getElementById('editExpenseCategoryVal').value;
+            const subVal = document.getElementById('editExpenseSubCategoryVal').value;
             let rawTitle = subVal === "CUSTOM_OTHER" ? document.getElementById('editExpenseCustomTitle').value : subVal;
 
             const title = sanitizeInput(rawTitle);
@@ -1072,7 +1221,6 @@
             document.getElementById('archiveModal').classList.remove('flex');
         }
 
-        // --- FUNGSI BULAN BARU ---
         window.confirmAndArchive = async function() {
             const monthVal = getSelectedWheelValue('monthWheel');
             const yearVal = getSelectedWheelValue('yearWheel');
